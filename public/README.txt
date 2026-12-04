@@ -1,0 +1,1 @@
+KithaLovers assets. Colors sampled approximately from the supplied screenshot: gradient #9563F2 to #6844C8; wordmark #29243A and #7956D8; white heart. Use logo.svg/png for horizontal lockup, icon.svg/app-icon.png for app icon, favicon files for browser tabs, apple-touch-icon.png and android-chrome sizes for PWA/mobile.

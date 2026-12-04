@@ -1,0 +1,43 @@
+/* Stage 49: membership and pricing experience */
+.kl-membership-page{padding-top:42px;padding-bottom:90px;max-width:1120px}
+.kl-membership-hero{text-align:center;max-width:720px;margin:0 auto 28px}
+.kl-membership-hero .eyebrow{justify-content:center}
+.kl-membership-hero h1{font-family:Manrope,sans-serif;font-size:clamp(36px,5vw,54px);letter-spacing:-2px;line-height:1.1;margin:17px 0 12px;color:#28213d}
+.kl-membership-hero h1 span{color:var(--purple)}
+.kl-membership-hero>p{color:var(--muted);font-size:14px;line-height:1.8;margin:0 auto;max-width:580px}
+.kl-membership-current{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:19px;padding:10px 15px;border-radius:30px;background:#f0edff;color:#5d4bb4;font-size:11px}
+.kl-membership-current strong{letter-spacing:.4px}
+.kl-membership-current a{display:inline-flex;align-items:center;gap:3px;font-weight:800}
+.kl-membership-period{display:flex;justify-content:center;gap:5px;margin:30px auto 28px;padding:5px;background:#f0edf7;border-radius:15px;width:max-content;max-width:100%}
+.kl-membership-period button{border:0;background:transparent;border-radius:11px;padding:11px 19px;color:#716a80;font-size:12px;font-weight:800;cursor:pointer}
+.kl-membership-period button.active{background:white;color:#5140b2;box-shadow:0 3px 12px #33204a12}
+.kl-membership-period small{display:block;font-size:8px;color:#2c9a72;margin-top:3px}
+.kl-membership-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.kl-plan-card{position:relative;background:#fff;border:1px solid #e9e4f1;border-radius:22px;padding:26px 23px 22px;box-shadow:0 12px 35px #3824510a;display:flex;flex-direction:column;min-width:0}
+.kl-plan-card.featured{border:2px solid #7966df;box-shadow:0 18px 45px #6654d91b;transform:translateY(-8px)}
+.kl-plan-ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#6654d9;color:#fff;border-radius:20px;padding:7px 13px;font-size:8px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.kl-plan-heading{display:flex;align-items:center;gap:11px}
+.kl-plan-icon{width:42px;height:42px;border-radius:14px;background:#f0edff;color:#6654d9;display:grid;place-items:center}
+.kl-plan-vip .kl-plan-icon{background:#fff5df;color:#a4771b}
+.kl-plan-heading h2{font-family:Manrope,sans-serif;font-size:21px;margin:0;color:#2d2541}
+.kl-plan-description{font-size:11px;color:#81798e;line-height:1.7;min-height:38px;margin:13px 0 17px}
+.kl-plan-price{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;min-height:43px}
+.kl-plan-price strong{font-family:Manrope,sans-serif;font-size:27px;letter-spacing:-.8px;color:#30264a}
+.kl-plan-price span{font-size:10px;color:#8a8298}
+.kl-plan-divider{height:1px;background:#eeeaf3;margin:18px 0}
+.kl-plan-card h3{font-size:11px;margin:0 0 13px;color:#4b435e}
+.kl-plan-card ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:12px;flex:1}
+.kl-plan-card li{display:flex;align-items:flex-start;gap:9px;color:#625b70;font-size:10px;line-height:1.55}
+.kl-plan-card li svg{flex-shrink:0;color:#37a17a;margin-top:1px}
+.kl-plan-action{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:45px;border:0;border-radius:12px;background:#6654d9;color:white;font-size:11px;font-weight:800;cursor:pointer;padding:10px 12px}
+.kl-plan-action:hover:not(:disabled){background:#4e3ac3}
+.kl-plan-action.secondary{background:#f2effb;color:#6654d9}
+.kl-plan-action.current{background:#e8f7ef;color:#25815d;cursor:default}
+.kl-membership-notice{max-width:720px;margin:22px auto 0}
+.kl-membership-footnote{display:flex;align-items:flex-start;gap:13px;max-width:720px;margin:38px auto 0;padding:19px 21px;background:#f0edff;border:1px solid #e4def8;border-radius:16px;color:#5e4bb5}
+.kl-membership-footnote svg{flex-shrink:0;margin-top:2px}
+.kl-membership-footnote strong{font-size:12px}
+.kl-membership-footnote p{font-size:10px;line-height:1.7;color:#716987;margin:5px 0 0}
+@media(max-width:850px){.kl-membership-grid{grid-template-columns:1fr 1fr}.kl-plan-card.featured{transform:none}}
+@media(max-width:580px){.kl-membership-page{padding-top:28px;padding-bottom:75px}.kl-membership-grid{grid-template-columns:1fr;gap:17px}.kl-plan-card{padding:24px 21px}.kl-plan-description{min-height:0}.kl-membership-period{width:100%;justify-content:stretch}.kl-membership-period button{flex:1;padding:10px 5px;font-size:11px}.kl-membership-hero h1{letter-spacing:-1.4px}.kl-membership-footnote{margin-top:25px;padding:16px}}
+

@@ -1,0 +1,242 @@
+/* Stage 42: cohesive premium member-facing experience */
+.kl-member-pro{padding-top:24px;padding-bottom:60px}
+.kl-member-pro>.app-title{position:relative;overflow:hidden;background:linear-gradient(112deg,#231b51,#4a379c 65%,#7455d9);border:0;border-radius:22px;padding:34px 39px;margin-bottom:26px;box-shadow:0 18px 44px #37256b20;color:#fff}
+.kl-member-pro>.app-title:after{content:"";position:absolute;width:310px;height:310px;border:50px solid #ffffff0d;border-radius:50%;right:-65px;top:-145px;pointer-events:none}
+.kl-member-pro>.app-title>*{position:relative;z-index:1}
+.kl-member-pro>.app-title .eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:850;color:#d8ccff;text-transform:uppercase}
+.kl-member-pro>.app-title h1{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-1px;color:#fff;font-weight:850;margin:12px 0 9px}
+.kl-member-pro>.app-title p{color:#e6dfff;font-size:13px;line-height:1.7;max-width:640px}
+.kl-member-pro>.app-title .button,.kl-member-pro>.app-title a.button{position:relative;z-index:2;background:#fff;color:#543c9f;border-radius:10px;border:1px solid #ffffff60;font-weight:800}
+.kl-member-pro .connection-section,.kl-member-pro .settings-panel,.kl-member-pro .chat-panel,.kl-member-pro .discovery-filter-panel,.kl-member-pro .discover-profile,.kl-member-pro .favorite-card{border:1px solid #eae5f1;background:#fff;border-radius:18px;box-shadow:0 7px 24px #2c1a540b}
+.kl-member-pro .connection-section{padding:23px;margin-bottom:20px}
+.kl-member-pro .connection-row{border:1px solid #eee9f4;border-radius:13px;padding:15px;margin:10px 0;background:#fff;transition:box-shadow .18s,transform .18s}
+.kl-member-pro .connection-row:hover{box-shadow:0 8px 23px #4d31801a;transform:translateY(-1px)}
+.kl-member-pro .connection-avatar{border-radius:13px;box-shadow:0 3px 11px #432b7820}
+.kl-member-pro .count-pill,.kl-member-pro .stage31-unread{background:#eee9fb;color:#6648b5;border-radius:24px;font-weight:800}
+.kl-member-pro .stage31-toolbar,.kl-member-pro .discover-controls{background:#fff;border:1px solid #eee9f4;border-radius:14px;padding:16px;box-shadow:0 5px 19px #30205509}
+.kl-member-pro input:not([type=checkbox]):not([type=radio]):not([type=file]),.kl-member-pro select,.kl-member-pro textarea{border:1px solid #e5dfed;border-radius:10px;background:#fff;max-width:100%;box-sizing:border-box}
+.kl-member-pro input:focus-visible,.kl-member-pro select:focus-visible,.kl-member-pro textarea:focus-visible{outline:2px solid #a58cde;outline-offset:1px}
+.kl-member-pro .stage31-tabs{background:#f2eefb;border-radius:12px;padding:5px}
+.kl-member-pro .button{border-radius:10px;font-weight:750}
+.kl-member-pro .favorites-grid{gap:18px}
+.kl-member-pro .favorite-card{overflow:hidden;transition:transform .18s,box-shadow .18s}
+.kl-member-pro .favorite-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px #3e286019}
+.kl-member-pro .favorite-body{padding:18px}
+.kl-member-pro .chat-panel{overflow:hidden}
+.kl-member-pro .chat-topbar{background:#faf8fe;border-bottom:1px solid #eee9f4;padding:16px 20px}
+.kl-member-pro .message-list{background:linear-gradient(180deg,#fdfcff,#f8f5ff)}
+.kl-member-pro .message-composer{border-top:1px solid #eee9f4;background:#fff;padding:14px}
+.kl-member-pro .settings-heading{color:#2e2549}
+.kl-member-pro .stage39-settings-card{border:1px solid #eae5f1;background:#fff;border-radius:17px;box-shadow:0 7px 24px #2c1a540b;transition:box-shadow .18s,transform .18s}
+.kl-member-pro .stage39-settings-card:hover{box-shadow:0 12px 28px #3e286019;transform:translateY(-2px)}
+.kl-member-pro .settings-panel{padding:23px}
+.kl-member-pro .discovery-filter-panel{padding:20px}
+.kl-member-pro .discover-gradient{border-radius:20px;overflow:hidden}
+.kl-member-pro .discover-profile{overflow:hidden}
+.kl-member-pro .discovery-filters{gap:12px}
+/* Member dashboard: elevate existing stage 37 composition without altering behavior */
+.kl-member-pro.stage37-dashboard .stage37-welcome{background:linear-gradient(112deg,#231b51,#4a379c 65%,#7455d9);color:#fff;border:0;border-radius:22px;box-shadow:0 18px 44px #37256b20;overflow:hidden}
+.kl-member-pro.stage37-dashboard .stage37-welcome h1,.kl-member-pro.stage37-dashboard .stage37-welcome .eyebrow{color:#fff}
+.kl-member-pro.stage37-dashboard .stage37-welcome p{color:#e6dfff}
+.kl-member-pro.stage37-dashboard .stage37-stat,.kl-member-pro.stage37-dashboard .stage37-panel,.kl-member-pro.stage37-dashboard .stage37-profile-summary,.kl-member-pro.stage37-dashboard .stage37-quick{border:1px solid #eae5f1;border-radius:17px;box-shadow:0 7px 24px #2c1a540b}
+.kl-member-pro.stage37-dashboard .stage37-stat{background:#fff}
+.kl-member-pro.stage37-dashboard .stage37-panel{background:#fff}
+/* Profile editor: preserve gallery, preview and editor functionality */
+.kl-member-pro.stage33-shell .stage33-heading{background:linear-gradient(112deg,#231b51,#4a379c 65%,#7455d9);color:#fff;border-radius:22px;padding:29px 33px;box-shadow:0 18px 44px #37256b20}
+.kl-member-pro.stage33-shell .stage33-heading h1,.kl-member-pro.stage33-shell .stage33-heading .eyebrow{color:#fff}
+.kl-member-pro.stage33-shell .stage33-heading p{color:#e6dfff}
+.kl-member-pro.stage33-shell .stage33-editor,.kl-member-pro.stage33-shell .stage33-preview,.kl-member-pro.stage33-shell .stage33-completion{border:1px solid #eae5f1;border-radius:17px;box-shadow:0 7px 24px #2c1a540b;background:#fff}
+@media(max-width:700px){.kl-member-pro>.app-title{padding:24px}.kl-member-pro .connection-section,.kl-member-pro .settings-panel{padding:16px}.kl-member-pro.stage33-shell .stage33-heading{padding:23px}}
+
+/* Stage 42 dashboard refinement — matches the premium member/admin visual system */
+.kl-member-pro.stage37-dashboard{padding-top:27px;padding-bottom:64px}
+.kl-member-pro.stage37-dashboard .stage37-welcome{position:relative;overflow:hidden;background:linear-gradient(115deg,#241a50 0%,#513ca2 65%,#7858dc 100%);padding:39px 43px;border-radius:24px;min-height:190px;box-shadow:0 20px 45px #37256b24;display:flex;align-items:center;justify-content:space-between;gap:22px;margin-bottom:30px}
+.kl-member-pro.stage37-dashboard .stage37-welcome:after{content:"";position:absolute;right:-70px;top:-150px;width:325px;height:325px;border:55px solid #ffffff0c;border-radius:50%;pointer-events:none}
+.kl-member-pro.stage37-dashboard .stage37-welcome>div{position:relative;z-index:1}
+.kl-member-pro.stage37-dashboard .stage37-welcome .eyebrow{display:flex;align-items:center;gap:9px;color:#d9d0ff;font-size:11px;letter-spacing:1.5px;font-weight:800;text-transform:uppercase}
+.kl-member-pro.stage37-dashboard .stage37-welcome h1{font-size:clamp(28px,3.8vw,43px);font-weight:850;line-height:1.15;letter-spacing:-1.25px;color:#fff;margin:14px 0 11px}
+.kl-member-pro.stage37-dashboard .stage37-welcome p{font-size:13px;color:#e7dfff;line-height:1.75;max-width:510px;margin:0}
+.kl-member-pro.stage37-dashboard .stage37-welcome>.button{position:relative;z-index:1;background:#fff!important;color:#4f389d!important;border:0!important;box-shadow:0 8px 25px #170e3d24;border-radius:11px;font-size:12px;font-weight:800;padding:13px 18px;white-space:nowrap}
+.kl-member-pro.stage37-dashboard .stage37-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:27px}
+.kl-member-pro.stage37-dashboard .stage37-stat{position:relative;display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid #eae6f0;border-radius:17px;padding:22px;box-shadow:0 6px 23px #2e1b5909;min-height:154px;transition:transform .2s,box-shadow .2s;text-decoration:none}
+.kl-member-pro.stage37-dashboard .stage37-stat:hover{transform:translateY(-3px);box-shadow:0 12px 28px #3b216119}
+.kl-member-pro.stage37-dashboard .stage37-stat>svg{height:43px;width:43px;padding:11px;box-sizing:border-box;background:#efeaff;color:#7053ca;border-radius:12px;margin-bottom:4px}
+.kl-member-pro.stage37-dashboard .stage37-stat:nth-child(2)>svg{background:#e8f4ff;color:#4a83d0}
+.kl-member-pro.stage37-dashboard .stage37-stat:nth-child(3)>svg{background:#e6f8f0;color:#16916a}
+.kl-member-pro.stage37-dashboard .stage37-stat:nth-child(4)>svg{background:#fff0f3;color:#d65578}
+.kl-member-pro.stage37-dashboard .stage37-stat strong{font-size:34px;line-height:1.1;letter-spacing:-1px;color:#29213f;font-weight:850}
+.kl-member-pro.stage37-dashboard .stage37-stat span{font-size:12px;color:#81778f;font-weight:750}
+.kl-member-pro.stage37-dashboard .stage37-columns{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:17px;margin-bottom:20px}
+.kl-member-pro.stage37-dashboard .stage37-panel{background:#fff;border:1px solid #eae6f0;border-radius:18px;padding:25px;box-shadow:0 8px 27px #29194b0b;margin-bottom:20px;min-width:0}
+.kl-member-pro.stage37-dashboard .stage37-columns .stage37-panel{margin-bottom:0}
+.kl-member-pro.stage37-dashboard .stage37-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:18px;margin-bottom:15px;border-bottom:1px solid #f0ecf5}
+.kl-member-pro.stage37-dashboard .stage37-panel-heading h2{font-size:18px;letter-spacing:-.45px;font-weight:850;color:#302641;margin:0}
+.kl-member-pro.stage37-dashboard .stage37-panel-heading a{font-size:11px;color:#7051be;font-weight:800;text-decoration:none;white-space:nowrap}
+.kl-member-pro.stage37-dashboard .stage37-conversation{display:flex;align-items:center;gap:13px;border:1px solid #f1edf5;border-radius:12px;padding:13px;margin-bottom:9px;background:#fcfbfe;text-decoration:none}
+.kl-member-pro.stage37-dashboard .stage37-conversation:hover{border-color:#cdbef3;background:#f8f5ff}
+.kl-member-pro.stage37-dashboard .stage37-conversation>div:nth-child(2){flex:1;min-width:0}
+.kl-member-pro.stage37-dashboard .stage37-conversation strong{font-size:12px;color:#322947}
+.kl-member-pro.stage37-dashboard .stage37-conversation small{font-size:11px;color:#8a8196}
+.kl-member-pro.stage37-dashboard .stage37-profile-summary{background:#f9f7fd;border:1px solid #f0ebf7;border-radius:13px;padding:13px;margin-bottom:19px}
+.kl-member-pro.stage37-dashboard .stage37-progress{height:10px;border-radius:20px;background:#ede8f5;overflow:hidden}
+.kl-member-pro.stage37-dashboard .stage37-progress>span{display:block;height:100%;background:linear-gradient(90deg,#7252cc,#aa7ce9);border-radius:20px}
+.kl-member-pro.stage37-dashboard .stage37-progress-label{display:flex;justify-content:space-between;margin:13px 0 10px;font-size:12px;color:#504663}
+.kl-member-pro.stage37-dashboard .stage37-hint{color:#8c829a;font-size:12px;margin:15px 0}
+.kl-member-pro.stage37-dashboard .stage37-recommendations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.kl-member-pro.stage37-dashboard .stage37-recommendation{display:flex;flex-direction:column;overflow:hidden;background:#fcfbff;border:1px solid #eee9f5;border-radius:14px;text-decoration:none;transition:transform .2s,border-color .2s}
+.kl-member-pro.stage37-dashboard .stage37-recommendation:hover{transform:translateY(-3px);border-color:#cdbef3}
+.kl-member-pro.stage37-dashboard .stage37-recommendation-photo{height:145px;background:linear-gradient(135deg,#eae3fc,#d6c8f4);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#7b60bd}
+.kl-member-pro.stage37-dashboard .stage37-recommendation-photo img{width:100%;height:100%;object-fit:cover}
+.kl-member-pro.stage37-dashboard .stage37-recommendation-info{padding:15px;display:flex;flex-direction:column;gap:6px}
+.kl-member-pro.stage37-dashboard .stage37-recommendation-info strong{color:#322844;font-size:13px}
+.kl-member-pro.stage37-dashboard .stage37-recommendation-info small{font-size:11px;color:#8b8297}
+.kl-member-pro.stage37-dashboard .stage37-score{font-size:10px;font-weight:850;color:#674bb3;background:#f0eafd;padding:7px 10px;border-radius:30px;width:fit-content}
+.kl-member-pro.stage37-dashboard .stage37-disclaimer{font-size:10px;color:#978da4;margin-top:16px}
+.kl-member-pro.stage37-dashboard .stage37-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.kl-member-pro.stage37-dashboard .stage37-quick a{display:flex;justify-content:center;align-items:center;gap:9px;background:#fff;border:1px solid #eae6f0;border-radius:13px;padding:17px 12px;color:#5e479d;font-size:12px;font-weight:800;text-decoration:none;box-shadow:0 4px 16px #2e1b5908}
+.kl-member-pro.stage37-dashboard .stage37-quick a:hover{background:#f7f3ff;border-color:#d4c6f2}
+.kl-member-pro.stage37-dashboard .stage37-empty{font-size:12px;line-height:1.7;color:#8b8198;padding:20px 0}
+@media(max-width:900px){.kl-member-pro.stage37-dashboard .stage37-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.kl-member-pro.stage37-dashboard .stage37-columns{grid-template-columns:1fr}}
+@media(max-width:600px){.kl-member-pro.stage37-dashboard{padding-top:16px}.kl-member-pro.stage37-dashboard .stage37-welcome{flex-direction:column;align-items:flex-start;padding:27px 23px;min-height:0}.kl-member-pro.stage37-dashboard .stage37-welcome>.button{align-self:flex-start}.kl-member-pro.stage37-dashboard .stage37-stats{gap:9px}.kl-member-pro.stage37-dashboard .stage37-stat{padding:16px;min-height:133px}.kl-member-pro.stage37-dashboard .stage37-stat strong{font-size:28px}.kl-member-pro.stage37-dashboard .stage37-panel{padding:18px}.kl-member-pro.stage37-dashboard .stage37-recommendations{grid-template-columns:1fr}.kl-member-pro.stage37-dashboard .stage37-recommendation{flex-direction:row}.kl-member-pro.stage37-dashboard .stage37-recommendation-photo{height:auto;min-height:110px;width:112px;flex:none}.kl-member-pro.stage37-dashboard .stage37-quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Stage 43: mobile-first navigation and messaging */
+@media(max-width:850px){
+ body{overflow-x:hidden}
+ .stage32-header{position:relative;z-index:1200}
+ .stage32-header .menu-toggle{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;border:1px solid #e7dff4;background:#faf7ff;border-radius:12px;color:#674cb4}
+ .stage32-header .stage32-nav{position:absolute;top:calc(100% + 6px);left:12px;right:12px;max-height:min(76dvh,650px);overflow-y:auto;overscroll-behavior:contain;z-index:1202;border-radius:17px;padding:12px;background:#fff;box-shadow:0 24px 65px #2417483b}
+ .stage32-header .stage32-nav.nav-open{display:flex;flex-direction:column;gap:3px}
+ .stage32-header .stage32-nav-primary,.stage32-header .stage32-menu>summary,.stage32-header .stage38-alert-trigger{min-height:45px;display:flex;align-items:center;gap:10px;border-radius:10px}
+ .stage32-header .stage32-dropdown{position:static!important;max-height:none!important;box-shadow:none!important;width:100%;margin:4px 0 8px!important;background:#faf8ff}
+ .stage32-header .stage32-dropdown a,.stage32-header .stage32-dropdown button{min-height:43px;display:flex;align-items:center}
+ .stage32-header .stage38-alert-panel{position:static;max-height:40dvh;overflow:auto;box-shadow:none;width:100%}
+ .stage43-backdrop{position:fixed;inset:0;z-index:1199;background:#17102c6b;border:0;cursor:pointer}
+ .stage43-mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:1100;justify-content:space-around;align-items:stretch;gap:2px;padding:8px max(10px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:#fffffffa;border-top:1px solid #e9e2f2;box-shadow:0 -8px 35px #28174914}
+ .stage43-mobile-nav a{position:relative;display:flex;flex:1;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:49px;max-width:90px;padding:5px 4px;border-radius:12px;color:#796e8c;text-decoration:none;font-size:10px;font-weight:750}
+ .stage43-mobile-nav a:hover,.stage43-mobile-nav a[aria-current="page"]{color:#6746bb;background:#f3eeff}
+ .stage43-mobile-nav .notification-badge{position:absolute;top:2px;left:calc(50% + 9px);font-size:9px;min-width:16px;height:16px;padding:0 3px}
+ .app-page{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+ .chat-page{padding-bottom:calc(83px + env(safe-area-inset-bottom))}
+ .chat-panel{min-width:0;overflow:hidden}
+ .chat-topbar{flex-wrap:wrap;gap:9px;padding:13px}
+ .chat-safety-actions{display:flex;flex-wrap:wrap;gap:7px;width:100%}
+ .chat-safety-actions button{flex:1;min-height:42px}
+ .message-list{max-height:min(56dvh,550px);min-height:260px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+ .message-bubble{max-width:87%;overflow-wrap:anywhere;word-break:break-word}
+ .message-bubble p{overflow-wrap:anywhere}
+ .message-composer{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+ .message-composer textarea,.message-composer input{min-width:0;flex:1}
+ .stage27-message-actions{flex-wrap:wrap;gap:5px}
+ .stage27-message-actions button{min-height:34px}
+ .stage28-attachment img{max-width:100%;height:auto}
+ .stage29-voice-note audio{max-width:100%;width:240px}
+ .stage27-toolbar{flex-wrap:wrap;gap:8px}
+ .stage27-toolbar label{min-width:0;flex:1}
+ .stage27-toolbar input{width:100%;max-width:100%;box-sizing:border-box}
+ .kl-member-pro .app-title{gap:12px}
+ .kl-member-pro .app-title h1{overflow-wrap:anywhere}
+}
+@media(min-width:851px){.stage43-mobile-nav,.stage43-backdrop{display:none}}
+@media(max-width:480px){
+ .wrap{max-width:100%;min-width:0}
+ .stage32-header{padding-left:14px;padding-right:14px}
+ .chat-page .app-title{padding:22px 18px}
+ .chat-page .app-title h1{font-size:clamp(23px,7vw,30px)}
+ .chat-page .chat-panel{border-radius:14px}
+ .message-bubble{max-width:91%}
+ .message-composer button{min-height:42px}
+ .stage43-mobile-nav a{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.stage43-mobile-nav *, .stage32-header .stage32-nav{scroll-behavior:auto;transition:none!important}}
+
+/* Stage 44: resilient page errors, loading feedback and perceived performance */
+.stage44-error{min-height:100dvh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#f8f5ff,#f0eafb)}
+.stage44-error-card{max-width:460px;width:100%;text-align:center;background:#fff;border:1px solid #e8e0f4;border-radius:22px;padding:38px 30px;box-shadow:0 18px 50px #37256b20}
+.stage44-error-card>svg{color:#7153cc;margin-bottom:8px}
+.stage44-error-card h1{font-size:27px;color:#2d2348;letter-spacing:-.6px}
+.stage44-error-card p{font-size:13px;color:#82778f;line-height:1.7;margin:12px 0 22px}
+.stage44-error-card button{margin:5px;min-height:44px}
+img{color:transparent}
+button:disabled{cursor:not-allowed;opacity:.65}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important}}
+
+
+/* Stage 54 Part 24: refined, WhatsApp-inspired chat presentation in KithaLovers purple. */
+.kl-member-pro .chat-topbar{gap:14px;background:linear-gradient(180deg,#fff,#fbf9ff)}
+.kl-member-pro .chat-topbar .connection-avatar{width:48px;height:48px;border-radius:50%;background:#eee9ff;color:#6b50c7}
+.kl-member-pro .chat-topbar .connection-person{gap:3px}
+.kl-member-pro .chat-topbar .connection-person strong{font-size:15px;font-weight:800;color:#2d2545}
+.kl-member-pro .chat-topbar .connection-person>span{font-size:11px;color:#817991}
+.kl-member-pro .chat-safety-actions{align-items:center;gap:7px}
+.kl-member-pro .chat-safety-actions .button{min-height:35px;padding:7px 10px;font-size:11px}
+.kl-member-pro .chat-clear-button{color:#786b8e}
+.kl-member-pro .kl-chat-toolbar{display:flex;align-items:center;gap:12px;padding:12px 18px;background:#fff;border-bottom:1px solid #f0edf5}
+.kl-member-pro .kl-chat-toolbar>span{white-space:nowrap;color:#938ba0;font-size:11px;font-weight:650}
+.kl-member-pro .kl-chat-search{display:flex;align-items:center;gap:9px;max-width:390px;min-width:0;flex:1;padding:0 12px;border:1px solid #ebe6f3;border-radius:999px;background:#faf9fd;color:#8a7da5}
+.kl-member-pro .kl-chat-search:focus-within{border-color:#a995df;box-shadow:0 0 0 3px #8c73d015}
+.kl-member-pro .kl-chat-search input{width:100%;min-width:0;height:36px;padding:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;font-size:12px;color:#403751}
+.kl-member-pro .kl-chat-message-list{min-height:390px;max-height:62vh;padding:18px clamp(13px,3vw,28px);gap:0;overflow-y:auto;overscroll-behavior:contain;background-color:#f8f6fc;background-image:radial-gradient(#ded6ee55 .7px,transparent .7px);background-size:18px 18px;scrollbar-width:thin;scrollbar-color:#d2c8e6 transparent}
+.kl-chat-message-row{display:flex;width:100%;flex-direction:column;align-items:flex-start;gap:4px;margin:3px 0 7px}
+.kl-chat-message-row.own{align-items:flex-end}
+.kl-chat-message-row.grouped{margin-top:0}
+.kl-chat-date-divider{display:flex;justify-content:center;width:100%;margin:13px 0 16px}
+.kl-chat-date-divider span{padding:5px 12px;border:1px solid #ebe6f2;border-radius:999px;background:#ffffffdf;color:#81778f;font-size:10px;font-weight:750;box-shadow:0 2px 8px #3020550a}
+.kl-member-pro .message-bubble{position:relative;width:fit-content;max-width:min(76%,580px);padding:10px 13px 7px;border:1px solid transparent;border-radius:16px;box-shadow:0 2px 5px #2c1a540b;overflow-wrap:anywhere;transition:box-shadow .16s,border-color .16s}
+.kl-member-pro .message-own{border-bottom-right-radius:5px;background:linear-gradient(145deg,#775bd0,#6549bd);color:#fff}
+.kl-member-pro .message-theirs{border:1px solid #eee9f4;border-bottom-left-radius:5px;background:#fff;color:#342b43}
+.kl-member-pro .message-bubble p{font-size:14px;line-height:1.58;letter-spacing:.005em;white-space:pre-wrap;overflow-wrap:anywhere}
+.kl-member-pro .message-bubble time{margin-top:5px;font-size:10px;line-height:1.3;opacity:.78}
+.kl-member-pro .message-own time{color:#f2edff}
+.kl-member-pro .message-theirs time{color:#958ca0}
+.kl-member-pro .message-bubble .stage30-quote{max-width:100%;margin:0 0 8px;border-left-color:#9b82e0;background:#f4f0fc;color:#51436f}
+.kl-member-pro .message-own .stage30-quote{border-left-color:#e3d8ff;background:#ffffff20;color:#fff}
+.kl-member-pro .stage27-message-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;opacity:.72;transition:opacity .15s}
+.kl-member-pro .message-bubble:hover .stage27-message-actions,.kl-member-pro .message-bubble:focus-within .stage27-message-actions{opacity:1}
+.kl-member-pro .stage27-message-actions button{border-color:#ffffff35;border-radius:999px;padding:4px 8px;background:#ffffff20;color:inherit;font-size:10px}
+.kl-member-pro .message-theirs .stage27-message-actions button{border-color:#e8e2f0;background:#faf8fd;color:#655879}
+.kl-member-pro .stage28-attachment{max-width:min(100%,340px);padding:5px 0}
+.kl-member-pro .stage28-attachment img{max-height:300px;border-radius:12px}
+.kl-member-pro .stage28-attachment button{font-size:11px}
+.kl-member-pro .stage29-voice-note{max-width:100%;padding:5px 0}
+.kl-member-pro .stage29-voice-note audio{width:min(280px,100%)}
+.kl-member-pro .stage32-forwarded{display:inline-flex;align-items:center;gap:5px;margin:2px 0 5px;font-size:10px;font-style:italic;opacity:.72}
+.kl-member-pro .kl-chat-composer{display:flex;align-items:flex-end;gap:8px;padding:12px 14px;background:#fff;border-top:1px solid #eee9f4}
+.kl-member-pro .kl-chat-composer .stage28-attach-button,.kl-member-pro .kl-chat-composer .stage29-mic-button{flex:0 0 42px;width:42px;height:42px;padding:0;border:1px solid #e9e3f1;border-radius:50%;background:#faf9fd;color:#7157bd}
+.kl-member-pro .kl-chat-composer textarea{flex:1;min-width:0;min-height:43px;max-height:130px;resize:vertical;padding:11px 15px;border:1px solid #e9e3f1;border-radius:22px;background:#faf9fd;font-size:13px;line-height:1.45;color:#342b43}
+.kl-member-pro .kl-chat-composer textarea:focus{border-color:#a995df;background:#fff;box-shadow:0 0 0 3px #8c73d015}
+.kl-member-pro .kl-chat-composer>button[type=submit]{flex:0 0 auto;min-height:43px;padding:0 17px;border-radius:22px;box-shadow:0 4px 12px #6549bd28}
+.kl-member-pro .stage30-reply-banner{margin:0 14px 10px;border:1px solid #e9e2f4;border-left:3px solid #896bd0;background:#faf8ff;color:#574a70}
+.kl-member-pro .stage27-typing{padding:0 20px;color:#7865aa;font-size:11px}
+.kl-member-pro .stage29-recording{margin:0 14px 12px;border:1px solid #e9e2f4;background:#faf8ff}
+@media(max-width:700px){
+ .kl-member-pro .chat-topbar{gap:10px;padding:12px}
+ .kl-member-pro .chat-safety-actions{width:100%;margin-left:0;display:flex;justify-content:flex-end}
+ .kl-member-pro .chat-safety-actions .button{font-size:10px;padding:6px 8px}
+ .kl-member-pro .kl-chat-message-list{min-height:310px;max-height:min(60dvh,620px);padding:12px 10px}
+ .kl-member-pro .message-bubble{max-width:88%;padding:9px 11px 7px}
+ .kl-member-pro .message-bubble p{font-size:14px;line-height:1.55}
+ .kl-member-pro .stage27-message-actions{opacity:1;gap:3px}
+ .kl-member-pro .stage27-message-actions button{font-size:9px;padding:4px 6px}
+ .kl-member-pro .kl-chat-composer{gap:6px;padding:9px}
+ .kl-member-pro .kl-chat-composer .stage28-attach-button,.kl-member-pro .kl-chat-composer .stage29-mic-button{flex-basis:38px;width:38px;height:38px;min-width:38px;min-height:38px}
+ .kl-member-pro .kl-chat-composer textarea{min-height:40px;padding:10px 12px;font-size:13px}
+ .kl-member-pro .kl-chat-composer>button[type=submit]{min-height:40px;padding:0 13px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.kl-member-pro .message-bubble,.kl-member-pro .stage27-message-actions{transition:none}}
+.kl-chat-message-row.grouped .message-own{border-top-right-radius:6px}
+.kl-chat-message-row.grouped .message-theirs{border-top-left-radius:6px}
+.kl-member-pro .kl-chat-file-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#eee9fb;color:#6c53b6}
+.kl-member-pro .kl-chat-attachment button{display:flex;align-items:center;gap:7px;max-width:100%;overflow-wrap:anywhere;white-space:normal;text-align:left}
+.kl-member-pro .kl-chat-attachment button span{overflow-wrap:anywhere}
+.kl-member-pro .kl-chat-attachment button small{flex:none;opacity:.65}
+
+/* Stage 54 Part 25: dedicated, accessible message bubble metadata */
+.kl-member-pro .kl-chat-message-meta{display:flex;align-items:center;justify-content:flex-end;gap:4px;min-height:14px;margin-top:5px}
+.kl-member-pro .kl-chat-message-meta time{margin:0;font-size:10px;line-height:1.25;opacity:.78}
+.kl-member-pro .kl-chat-read-state{display:inline-flex;align-items:center;justify-content:center;color:#f1eaff;opacity:.9}
+.kl-member-pro .kl-chat-read-state.is-read{color:#d7f4ff;opacity:1}
+.kl-member-pro .message-theirs .kl-chat-read-state{color:#7d6b9e}
+.kl-member-pro .message-bubble .stage30-edit textarea{width:100%;min-width:220px;min-height:72px;padding:9px 11px;border:1px solid #cfc3e6;border-radius:10px;background:#fff;color:#342b43;font:inherit;line-height:1.5}
+.kl-member-pro .message-bubble .stage30-edit button{margin:7px 6px 0 0;padding:5px 11px;border:1px solid #ffffff55;border-radius:999px;background:#ffffff20;color:inherit;font-size:11px}
+.kl-member-pro .message-theirs .stage30-edit button{border-color:#e7e0ef;background:#f8f5fc;color:#5d4d78}
+.kl-member-pro .message-bubble .stage30-edit button:disabled{opacity:.5;cursor:not-allowed}

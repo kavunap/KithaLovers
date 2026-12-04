@@ -1,0 +1,153 @@
+/* Stage 51: KithaLovers global visual refresh — navigation and public homepage */
+:root{
+  --ink:#241b35;--muted:#777087;--purple:#7253c8;--purple-dark:#5638ad;
+  --paper:#fbfaff;--line:#ebe6f4;--coral:#f28b9b;
+  --kl-lilac:#f1edff;--kl-deep:#211638;--kl-shadow:0 18px 48px rgba(45,28,78,.09);
+}
+body{background:var(--paper);color:var(--ink)}
+.stage32-header{
+  width:min(1240px,calc(100% - 48px));height:78px;margin:14px auto 0;padding:0 22px;
+  border:1px solid rgba(226,218,242,.85);border-radius:20px;background:rgba(255,255,255,.92);
+  box-shadow:0 8px 30px rgba(42,27,73,.055);backdrop-filter:blur(18px);
+}
+.brand{font-size:22px;letter-spacing:-1px;color:#281d3d;gap:11px}
+.brand-mark{width:39px;height:39px;border-radius:14px;background:linear-gradient(145deg,#8d70e3,#6245bd);box-shadow:0 7px 16px #7253c833;transform:none}
+.brand-light{color:#795bd0}
+.stage32-nav{gap:5px;color:#655d75;font-size:12px}
+.stage32-nav-primary,.stage32-menu>summary,.stage38-alert-trigger{
+  min-height:40px;padding:9px 11px;border-radius:11px;font-size:11px;font-weight:750;
+  transition:background .18s ease,color .18s ease,transform .18s ease;
+}
+.stage32-nav-primary:hover,.stage32-menu>summary:hover,.stage32-menu[open]>summary,.stage38-alert-trigger:hover{
+  background:#f1edff;color:#6345bb;
+}
+.stage32-nav-primary svg,.stage32-menu>summary svg{color:#8066c9}
+.stage32-dropdown{border:1px solid #eee8f7;border-radius:15px;box-shadow:0 18px 45px rgba(38,24,67,.13);padding:8px;background:#fff}
+.stage32-dropdown a,.stage32-dropdown button{border-radius:9px;padding:10px 12px;font-size:11px}
+.stage32-dropdown a:hover,.stage32-dropdown button:hover{background:#f5f1ff;color:#6345bb}
+.stage38-alert-panel{border:1px solid #eee8f7;border-radius:16px;box-shadow:0 18px 45px rgba(38,24,67,.13)}
+.menu-toggle{border-radius:12px;padding:9px}
+.hero{min-height:650px;padding-top:58px;gap:55px}
+.hero-copy{max-width:570px}
+.hero .eyebrow{display:inline-flex;padding:9px 13px;border:1px solid #e8e0fa;border-radius:30px;background:#f5f1ff;letter-spacing:1.15px}
+.hero h1{color:#251b38;font-size:clamp(48px,5.3vw,72px);letter-spacing:-4px;line-height:1.04;margin:25px 0 20px}
+.hero h1 span{background:linear-gradient(100deg,#8b6de0,#bd79b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-text{font-size:15px;line-height:1.9;color:#777087;max-width:475px}
+.hero-actions{gap:22px;margin-top:31px}
+.hero-actions .button{min-height:51px;padding:15px 22px;border-radius:14px;background:linear-gradient(110deg,#795bd0,#6244bb);box-shadow:0 12px 24px #7253c82b}
+.hero-actions .button:hover{background:linear-gradient(110deg,#684ac1,#5033a8)}
+.hero-visual{height:520px;border-radius:42px;background:radial-gradient(ellipse at 50% 50%,#f1eaff 0%,#f8f4ff 48%,transparent 72%)}
+.sun-shape{background:linear-gradient(145deg,#e9e1ff,#fbe5ed);width:390px;height:410px}
+.profile-card{border-radius:27px;border:7px solid #fff;box-shadow:0 28px 65px rgba(44,28,68,.2)}
+.heart-stamp{background:linear-gradient(145deg,#f28b9b,#d96f9b);box-shadow:0 12px 25px #d96f9b55}
+.floating-note{border:1px solid #eee8f7;border-radius:15px;box-shadow:0 14px 36px rgba(44,28,68,.12);font-size:10px}
+.value-strip{padding:27px 0 42px;border-top:1px solid #ebe6f4}
+.value-strip>div{padding:15px 17px;border:1px solid #eee9f6;border-radius:17px;background:#fff;box-shadow:0 7px 22px rgba(44,28,68,.035)}
+.value-icon{background:#f0ebff;color:#7556c9;border-radius:14px}
+.how-section{background:linear-gradient(180deg,#f5f2ff,#f0edfa)}
+.section{padding-top:100px;padding-bottom:100px}
+.section-heading h2,.discover-copy h2,.safety-inner h2,.final-cta h2{color:#281e3d}
+.step-card{border:1px solid #e9e2f4;border-radius:22px;box-shadow:0 12px 30px rgba(44,28,68,.045);transition:transform .2s,box-shadow .2s}
+.step-card:hover{transform:translateY(-5px);box-shadow:var(--kl-shadow)}
+.discover-section{background:#fff}
+.person-card{border-radius:21px;box-shadow:0 18px 38px rgba(36,22,57,.13)}
+.safety-section{background:linear-gradient(110deg,#f0edff,#f8eff7)}
+.safety-symbol{box-shadow:0 8px 20px rgba(48,30,83,.07)}
+.final-cta{background:radial-gradient(circle at 10% 10%,#9277e0,transparent 36%),linear-gradient(120deg,#6245b8,#3d2b72);border-radius:30px;box-shadow:0 22px 50px rgba(60,40,111,.18)}
+.final-cta h2{color:#fff}
+.footer{padding-top:8px;padding-bottom:34px}
+.footer a:hover{color:#7253c8}
+/* Shared polish for page shells and interactive surfaces without changing behavior */
+.app-page,.auth-page{background:var(--paper)}
+.connection-section,.chat-panel,.auth-card,.empty-state,.settings-panel,.kl-plan-card{border-color:#ebe5f4;box-shadow:0 12px 34px rgba(42,27,73,.055)}
+.app-title h1,.auth-card h2{color:#281e3d}
+input:focus,select:focus,textarea:focus{outline-color:#8c70db}
+@media(max-width:1050px){.stage32-header{padding-inline:15px}.stage32-nav-primary,.stage32-menu>summary,.stage38-alert-trigger{padding-inline:8px}}
+@media(max-width:850px){
+  .stage32-header{width:calc(100% - 28px);height:68px;margin-top:9px;padding-inline:15px;border-radius:17px}
+  .stage32-header .menu-toggle{width:43px;height:43px;border:1px solid #e8e0f5;background:#f7f4ff;color:#694bc0}
+  .stage32-header .stage32-nav{top:calc(100% + 9px);left:0;right:0;border:1px solid #e9e2f4;border-radius:17px;padding:12px;box-shadow:0 24px 55px rgba(35,22,62,.18)}
+  .hero{padding-top:35px;min-height:0;gap:20px}
+  .hero-visual{height:440px}
+}
+@media(max-width:600px){
+  .wrap{width:calc(100% - 32px)}
+  .hero{padding-top:34px;padding-bottom:32px}
+  .hero h1{font-size:clamp(43px,12vw,58px);letter-spacing:-2.8px}
+  .hero-text{font-size:14px}
+  .hero-actions{align-items:flex-start;flex-direction:column;gap:16px}
+  .hero-visual{height:390px;margin-top:5px;border-radius:28px}
+  .sun-shape{width:270px;height:300px}
+  .profile-card{width:210px;height:300px}
+  .profile-back{width:190px;height:285px;transform:rotate(10deg) translate(48px,4px)}
+  .profile-front{transform:rotate(-4deg) translate(-10px,6px)}
+  .note-top{top:14px;right:0}.note-bottom{bottom:8px;left:0}
+  .value-strip{grid-template-columns:1fr;gap:10px;padding-top:18px}
+  .value-strip>div{padding:12px}
+  .section{padding-top:68px;padding-bottom:68px}
+}
+@media(prefers-reduced-motion:reduce){.step-card,.stage32-nav-primary,.stage32-menu>summary{transition:none}}
+
+
+/* Stage 52 — cohesive membership and manual-payment experience */
+.kl-membership-page{padding-top:42px;padding-bottom:72px}
+.kl-membership-hero{position:relative;overflow:hidden;border-radius:30px;padding:clamp(30px,5vw,58px);background:radial-gradient(circle at 88% 12%,rgba(255,255,255,.22),transparent 25%),linear-gradient(125deg,#352477 0%,#6654d9 54%,#9b78e8 100%);color:#fff;box-shadow:0 24px 60px rgba(72,51,151,.19)}
+.kl-membership-hero:after{content:"";position:absolute;width:310px;height:310px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:-90px;bottom:-205px;box-shadow:0 0 0 32px rgba(255,255,255,.045),0 0 0 68px rgba(255,255,255,.035)}
+.kl-membership-hero .eyebrow{color:#e8e1ff;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.kl-membership-hero h1{max-width:700px;font:800 clamp(34px,5vw,56px)/1.06 Manrope,sans-serif;letter-spacing:-.045em;margin:18px 0 14px}
+.kl-membership-hero h1 span{color:#ffd5ca}
+.kl-membership-hero>p{max-width:590px;color:rgba(255,255,255,.82);font-size:16px;line-height:1.75}
+.kl-membership-current{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:18px;padding:11px 15px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.12);font-size:13px;color:#fff}
+.kl-membership-current a{display:inline-flex;align-items:center;gap:5px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.kl-membership-period{display:flex;justify-content:center;gap:7px;margin:30px auto 26px;padding:6px;width:max-content;max-width:100%;border:1px solid #e9e4f5;background:#f5f2fb;border-radius:16px}
+.kl-membership-period button{min-width:112px;padding:11px 17px;border:0;border-radius:11px;background:transparent;color:#69647b;font-weight:800;cursor:pointer}
+.kl-membership-period button.active{background:#fff;color:#4f3bbd;box-shadow:0 4px 14px rgba(47,35,95,.1)}
+.kl-membership-period button small{display:block;margin-top:2px;color:#21966d;font-size:10px}
+.kl-membership-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px;align-items:stretch}
+.kl-plan-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:27px 25px 24px;border:1px solid #e9e5f1;border-radius:23px;background:#fff;box-shadow:0 10px 34px rgba(38,29,73,.055);transition:transform .2s,box-shadow .2s,border-color .2s}
+.kl-plan-card:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(54,41,111,.11)}
+.kl-plan-card.featured{border:2px solid #7964e1;box-shadow:0 18px 42px rgba(102,84,217,.14)}
+.kl-plan-ribbon{position:absolute;right:18px;top:0;padding:8px 12px;border-radius:0 0 10px 10px;background:#6654d9;color:#fff;font-size:9px;font-weight:900;letter-spacing:.1em}
+.kl-plan-heading{display:flex;align-items:center;gap:12px}
+.kl-plan-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#f0edff;color:#6654d9}
+.kl-plan-vip .kl-plan-icon{background:#fff4e7;color:#bd7a24}
+.kl-plan-free .kl-plan-icon{background:#fff0ee;color:#e77969}
+.kl-plan-heading h2{margin:0;color:#29243e;font:800 22px Manrope,sans-serif}
+.kl-plan-description{min-height:48px;color:#777387;font-size:13px;line-height:1.6}
+.kl-plan-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;margin:10px 0 19px}
+.kl-plan-price strong{color:#302653;font:800 clamp(25px,3vw,34px) Manrope,sans-serif;letter-spacing:-.04em}
+.kl-plan-price span{color:#858094;font-size:12px}
+.kl-plan-divider{height:1px;background:#efedf4;margin-bottom:19px}
+.kl-plan-card h3{margin:0 0 13px;color:#39334d;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.kl-plan-card ul{display:grid;gap:12px;list-style:none;padding:0;margin:0 0 25px;flex:1}
+.kl-plan-card li{display:flex;align-items:flex-start;gap:9px;color:#5f5a70;font-size:13px;line-height:1.5}
+.kl-plan-card li svg{flex:none;color:#31a47a;margin-top:1px}
+.kl-plan-action{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:47px;padding:12px 15px;border:1px solid #6654d9;border-radius:12px;background:#6654d9;color:white;font-size:13px;font-weight:800;cursor:pointer;transition:.2s}
+.kl-plan-action:hover{background:#4e3ac3;transform:translateY(-1px)}
+.kl-plan-action.secondary{background:#f6f4fb;color:#6654d9;border-color:#eeeaf8}
+.kl-plan-action.current{background:#edf8f3;border-color:#d8f0e5;color:#25845f;cursor:default}
+.kl-payment-form-panel,.kl-membership-page .settings-panel{border:1px solid #ebe7f2;border-radius:21px;background:#fff;box-shadow:0 10px 30px rgba(38,29,73,.045);padding:clamp(20px,3vw,30px)}
+.kl-payment-form-panel{scroll-margin-top:24px}
+.kl-payment-form-panel h2,.kl-membership-page .settings-panel h2{font:800 21px Manrope,sans-serif;color:#30294b}
+.kl-payment-form-panel .settings-help{max-width:780px;line-height:1.75}
+.kl-payment-form-panel .stage25-form{margin-top:20px;max-width:760px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+.kl-payment-form-panel .stage25-form label{display:grid;gap:7px;color:#48435b;font-size:12px;font-weight:800}
+.kl-payment-form-panel .stage25-form label:nth-last-child(2){grid-column:1/-1}
+.kl-payment-form-panel .stage25-form input,.kl-payment-form-panel .stage25-form select{width:100%;min-height:46px;padding:11px 13px;border:1px solid #e4e0eb;border-radius:11px;background:#fcfbfe;color:#39334d;outline:none}
+.kl-payment-form-panel .stage25-form input:focus,.kl-payment-form-panel .stage25-form select:focus{border-color:#8574e5;box-shadow:0 0 0 3px rgba(102,84,217,.11)}
+.kl-payment-form-panel .stage25-form button{grid-column:1/-1;min-height:49px}
+.kl-membership-page .admin-table{min-width:680px;border-collapse:separate;border-spacing:0}
+.kl-membership-page .admin-table th{background:#f7f5fc;color:#625b79;font-size:10px;letter-spacing:.07em;text-transform:uppercase}
+.kl-membership-page .admin-table td{font-size:12px;color:#514c62}
+.kl-membership-notice{margin:20px 0;border-radius:14px}
+.kl-membership-footnote{display:flex;align-items:flex-start;gap:15px;margin-top:25px;padding:21px 23px;border:1px solid #dcefe6;border-radius:17px;background:#f3fbf7;color:#27835f}
+.kl-membership-footnote svg{flex:none}
+.kl-membership-footnote strong{color:#286c54;font-size:14px}
+.kl-membership-footnote p{margin:5px 0 0;color:#5d786d;font-size:12px;line-height:1.6}
+@media(max-width:850px){.kl-membership-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kl-plan-card:last-child{grid-column:1/-1}}
+@media(max-width:600px){.kl-membership-page{padding-top:22px;padding-bottom:45px}.kl-membership-hero{border-radius:22px;padding:27px 22px}.kl-membership-hero h1{font-size:36px}.kl-membership-period{width:100%;gap:3px}.kl-membership-period button{min-width:0;flex:1;padding:10px 6px;font-size:12px}.kl-membership-grid{grid-template-columns:1fr;gap:14px}.kl-plan-card:last-child{grid-column:auto}.kl-plan-card{padding:23px 21px}.kl-plan-description{min-height:0}.kl-payment-form-panel .stage25-form{grid-template-columns:1fr!important}.kl-payment-form-panel .stage25-form label:nth-last-child(2),.kl-payment-form-panel .stage25-form button{grid-column:auto}.kl-membership-footnote{padding:17px}}
+
+/* Stage 53: official KithaLovers brand assets */
+.brand-logo-icon{display:block;width:39px;height:39px;flex:0 0 39px;border-radius:14px;box-shadow:0 7px 16px #7253c833;object-fit:cover}
+.footer .brand-logo-icon{width:29px;height:29px;flex-basis:29px;border-radius:10px}
+@media(max-width:650px){.brand-logo-icon{width:36px;height:36px;flex-basis:36px}}
