@@ -1,6 +1,8 @@
 import type { RouteObject } from 'react-router-dom';
 import AppHeader from '../components/AppHeader';
-import { ProtectedSettings, ProtectedAccountSecurity, SafetyCenterPage, HelpCenterPage } from '../pages/AccountPages';
+import { ProtectedSettings, ProtectedAccountSecurity } from '../pages/AccountPages';
+import { SafetyCenterPage } from '../pages/SafetyCenterPage';
+import { HelpCenterPage } from '../pages/HelpCenterPage';
 import { ProfileSetupPage } from '../pages/ProfilePages';
 import { NotificationPreferencesPage, NotificationCenterPage } from '../pages/NotificationPages';
 import { VerificationPage } from '../pages/VerificationPages';

@@ -94,3 +94,19 @@ from Stage 24 remain separate.
 ## Stage 54 – Modularization Part 2
 
 The administrator page implementations are grouped in `src/pages/AdminPages.tsx`. The shared navigation header is passed into these pages as a component prop, avoiding a circular import from the application router. The page components retain their existing data operations and UI.
+
+## Stage 55 – Audio and video calling (LiveKit)
+
+1. Install frontend dependencies with `npm install` (this also refreshes `package-lock.json`).
+2. Apply `supabase/stage55_livekit_calls.sql` in the Supabase SQL editor after the existing messaging migrations.
+3. Create a LiveKit Cloud project on the free Build plan at https://cloud.livekit.io/.
+4. Deploy the `livekit-token` Edge Function:
+   `supabase functions deploy livekit-token`
+5. Set the function secrets (never put these in frontend `.env` files):
+   - `LIVEKIT_URL` – the LiveKit server URL (wss://...)
+   - `LIVEKIT_API_KEY` – LiveKit API key
+   - `LIVEKIT_API_SECRET` – LiveKit API secret
+   Example: `supabase secrets set LIVEKIT_URL=wss://YOUR-PROJECT.livekit.cloud LIVEKIT_API_KEY=YOUR_KEY LIVEKIT_API_SECRET=YOUR_SECRET`
+6. Confirm `call_sessions` is included in the `supabase_realtime` publication. The migration attempts to add it automatically.
+
+Calls are limited to the two authenticated members of the same unblocked match. Browser microphone/camera permissions are required. LiveKit Cloud Build is currently $0/month and its media transport allowance includes 5,000 WebRTC participant minutes, 100 concurrent connections, and 50 GB downstream transfer per month; quotas and pricing can change, so monitor usage in the LiveKit dashboard. This feature currently rings the recipient while they have the matching conversation open; app-wide incoming-call notifications and push notifications are a follow-on improvement.

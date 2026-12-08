@@ -1,12 +1,12 @@
 import type { RouteObject } from 'react-router-dom';
 import AppHeader from '../components/AppHeader';
 import { ProtectedConnections } from '../pages/ConnectionPages';
-import { ProtectedMessages } from '../pages/MessagingPages';
+import { ProtectedMessages } from '../pages/ProtectedMessages';
 import {
   ProtectedDiscover,
   ProtectedFavorites,
-  MemberProfilePage,
 } from '../pages/DiscoveryPages';
+import { MemberProfilePage } from '../pages/MemberProfilePage';
 import {
   PresencePrivacyPage,
   MemberDashboardPage,

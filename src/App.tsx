@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
 import { PresenceHeartbeat } from './presence/Presence';
 import AppRoutes from './routes/AppRoutes';
+import { GlobalIncomingCallManager } from './components/messaging/GlobalIncomingCallManager';
 
 // Keep navigation predictable when moving between pages.
 function NavigationScrollManager() {
@@ -36,6 +37,7 @@ export default function App() {
     <Stage44ErrorBoundary>
       <NavigationScrollManager />
       <PresenceHeartbeat />
+      <GlobalIncomingCallManager />
       <AppRoutes />
     </Stage44ErrorBoundary>
   );

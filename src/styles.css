@@ -5,3 +5,25 @@
 @import './styles/member-experience.css';
 @import './styles/membership.css';
 @import './styles/brand.css';
+
+/* Stage 55: WhatsApp-inspired one-to-one calling */
+.kl-call-controls{display:flex;flex-direction:column;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border-color,rgba(120,120,120,.18))}.kl-call-buttons{display:flex;gap:8px;flex-wrap:wrap}.kl-call-buttons .button{display:inline-flex;align-items:center;gap:7px}.kl-call-notice{margin:0;font-size:.88rem;color:var(--muted,#687386)}.kl-call-incoming{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;border-radius:12px;background:var(--surface-soft,#f4f7f5)}.kl-call-incoming>div{display:flex;flex:1;min-width:150px;flex-direction:column;gap:3px}.kl-call-incoming span{font-size:.85rem;color:var(--muted,#687386)}.kl-call-room{position:fixed;z-index:1000;inset:3vh 3vw;background:#101714;color:white;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 80px rgba(0,0,0,.4)}.kl-call-room-heading{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#17221d}.kl-call-room-heading span{flex:1;color:#d0ddd5;font-variant-numeric:tabular-nums}.kl-call-room>.lk-room-container,.kl-call-room [data-lk-theme]{flex:1;min-height:0}.kl-call-room .lk-video-conference{height:100%}@media(max-width:600px){.kl-call-room{inset:0;border-radius:0}.kl-call-buttons .button{flex:1;justify-content:center}}
+
+/* Stage 56: app-wide incoming call experience */
+.kl-global-call-backdrop{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px;background:rgba(5,12,9,.72);backdrop-filter:blur(7px)}
+.kl-global-call-dialog{width:min(100%,410px);padding:30px 26px 26px;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:#14221b;color:#fff;text-align:center;box-shadow:0 24px 90px rgba(0,0,0,.48)}
+.kl-global-call-avatar{width:76px;height:76px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;background:#1f9d62;color:white;box-shadow:0 0 0 10px rgba(31,157,98,.13)}
+.kl-global-call-eyebrow{margin:0 0 8px;color:#9fceb5;font-size:.72rem;font-weight:800;letter-spacing:.12em}
+.kl-global-call-dialog h2{margin:0;font-size:1.55rem;line-height:1.2;color:#fff}
+.kl-global-call-subtitle{margin:7px 0 24px;color:#c4d2c9}
+.kl-global-call-actions{display:flex;justify-content:center;gap:14px}
+.kl-global-call-actions button{min-width:132px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;border:0;border-radius:999px;color:white;font-weight:700;cursor:pointer}
+.kl-global-call-actions button:disabled{opacity:.6;cursor:wait}
+.kl-global-call-decline{background:#c43e48}.kl-global-call-accept{background:#169b5b}
+.kl-global-call-room{z-index:1250}
+.kl-global-call-status{position:fixed;z-index:1200;right:18px;bottom:18px;display:flex;align-items:center;gap:14px;max-width:min(440px,calc(100vw - 36px));padding:12px 16px;border:1px solid var(--border-color,rgba(120,120,120,.2));border-radius:14px;background:var(--surface,#fff);color:var(--text-color,inherit);box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.kl-global-call-status button{display:grid;place-items:center;border:0;background:transparent;color:inherit;cursor:pointer}
+@media(max-width:480px){.kl-global-call-dialog{padding:26px 18px 20px}.kl-global-call-actions{gap:9px}.kl-global-call-actions button{min-width:0;flex:1;padding:12px 10px}}
+
+/* Stage 57: incoming ringtone and browser audio-unlock control */
+.kl-enable-call-sound{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:-12px auto 18px;padding:8px 12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.09);color:#fff;font-size:.82rem;cursor:pointer}.kl-call-room [data-lk-theme] [data-lk-start-audio],.kl-call-room [data-lk-theme] button.lk-start-audio{z-index:20}
