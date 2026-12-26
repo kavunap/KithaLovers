@@ -182,8 +182,75 @@ $function$;
 revoke all on function public.submit_manual_membership_payment(text,text,text,text,text,date,text) from public, anon;
 grant execute on function public.submit_manual_membership_payment(text,text,text,text,text,date,text) to authenticated;
 
--- Verification submissions are guarded by the existing guard_profile_verification_request
--- trigger. The trigger function is replaced only after schema-specific verification in a
--- follow-up patch; this migration does not guess its table/column contract.
--- Registration blocking requires a Supabase Auth Before User Created hook (or equivalent
--- Auth provider hook) to cover direct Auth API signups, not just the web signup form.
+-- Verification submissions: preserve existing ownership and review protections,
+-- adding Stage 67 availability and maintenance checks to the INSERT path.
+create or replace function public.guard_profile_verification_request()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+begin
+  if tg_op = 'INSERT' then
+    if not public.platform_member_access_allowed() then
+      raise exception 'KithaLovers is temporarily unavailable while maintenance is in progress.';
+    end if;
+    if not public.platform_feature_enabled('profile_verification_enabled') then
+      raise exception 'Profile verification submissions are temporarily disabled.';
+    end if;
+    if new.user_id is distinct from auth.uid()
+       or new.status <> 'pending'
+       or new.reviewed_by is not null
+       or new.reviewed_at is not null
+       or new.admin_review_reason is not null
+       or new.evidence_path not like new.user_id::text || '/%' then
+      raise exception 'Members may only submit their own pending verification request.';
+    end if;
+    return new;
+  end if;
+  if coalesce(auth.jwt() -> 'app_metadata' ->> 'role', '') <> 'admin' then
+    raise exception 'Only an administrator can review verification requests.';
+  end if;
+  if old.status <> 'pending' then raise exception 'This verification request has already been reviewed.'; end if;
+  if new.user_id is distinct from old.user_id
+     or new.evidence_path is distinct from old.evidence_path
+     or new.evidence_type is distinct from old.evidence_type
+     or new.member_note is distinct from old.member_note
+     or new.created_at is distinct from old.created_at
+     or new.id is distinct from old.id then
+    raise exception 'Reviewers cannot change the submitted request or evidence.';
+  end if;
+  if new.status not in ('approved', 'rejected')
+     or new.reviewed_by is distinct from auth.uid()
+     or new.reviewed_by is null or new.reviewed_at is null
+     or length(trim(coalesce(new.admin_review_reason, ''))) < 3 then
+    raise exception 'A decision, reviewer, timestamp, and review note are required.';
+  end if;
+  if new.status = 'approved' then
+    update public.profiles set verified_at = new.reviewed_at, updated_at = now() where id = new.user_id;
+  end if;
+  return new;
+end;
+$function$;
+
+-- Supabase Auth Before User Created hook. Configure it in Authentication > Hooks.
+create or replace function public.kithalovers_before_user_created(event jsonb)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+begin
+  if not public.platform_feature_enabled('registrations_enabled') then
+    raise exception 'New KithaLovers registrations are temporarily disabled.';
+  end if;
+  if coalesce(event -> 'user' ->> 'id', '') = '' then
+    raise exception 'Invalid authentication event.';
+  end if;
+  return event;
+end;
+$function$;
+revoke all on function public.kithalovers_before_user_created(jsonb) from public, anon, authenticated;
+grant execute on function public.kithalovers_before_user_created(jsonb) to supabase_auth_admin;
+comment on function public.kithalovers_before_user_created(jsonb) is
+  'Supabase Auth Before User Created hook. Enable in Supabase Dashboard > Authentication > Hooks.';
