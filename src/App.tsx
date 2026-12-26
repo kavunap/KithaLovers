@@ -38,18 +38,19 @@ class Stage44ErrorBoundary extends Component<{ children: ReactNode }, Stage44Bou
 
 function PlatformMaintenanceGate() {
   const [checking, setChecking] = useState(true);
-  const [maintenance, setMaintenance] = React.useState(false);
+  const [maintenance, setMaintenance] = useState(false);
 
   useEffect(() => {
-    if (!supabase) { setChecking(false); return; }
+    const client = supabase;
+    if (!client) { setChecking(false); return; }
     let alive = true;
     const refresh = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+      const { data: { session } } = await client.auth.getSession();
       if (!session) {
         if (alive) { setMaintenance(false); setChecking(false); }
         return;
       }
-      const { data, error } = await supabase.rpc('platform_member_access_allowed');
+      const { data, error } = await client.rpc('platform_member_access_allowed');
       if (!alive) return;
       // Fail open on RPC/network errors so a temporary control-plane outage
       // cannot lock members out. Database RLS/RPC checks remain authoritative.
@@ -57,7 +58,11 @@ function PlatformMaintenanceGate() {
       setChecking(false);
     };
     void refresh();
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(() => { void refresh(); });
+    const { data: { subscription } } = client.auth.onAuthStateChange(() => {
+      // Run after the auth callback returns; Supabase advises against awaiting
+      // additional Supabase operations inside onAuthStateChange.
+      void Promise.resolve().then(refresh);
+    });
     return () => { alive = false; subscription.unsubscribe(); };
   }, []);
 
