@@ -4,6 +4,8 @@ import { ShieldCheck } from 'lucide-react';
 import { PresenceHeartbeat } from './presence/Presence';
 import AppRoutes from './routes/AppRoutes';
 import { GlobalIncomingCallManager } from './components/messaging/GlobalIncomingCallManager';
+import { PlatformTelemetry } from './components/PlatformTelemetry';
+import { recordPlatformEvent } from './lib/platform-monitoring';
 
 // Keep navigation predictable when moving between pages.
 function NavigationScrollManager() {
@@ -20,6 +22,7 @@ class Stage44ErrorBoundary extends Component<{ children: ReactNode }, Stage44Bou
   static getDerivedStateFromError(): Stage44BoundaryState { return { hasError: true }; }
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error('KithaLovers page error:', error, info.componentStack);
+    recordPlatformEvent('react_render_error', 'react_render_error', window.location.pathname, 'error');
   }
   render() {
     if (this.state.hasError) return <div className="stage44-error" role="alert">
@@ -37,6 +40,7 @@ export default function App() {
     <Stage44ErrorBoundary>
       <NavigationScrollManager />
       <PresenceHeartbeat />
+      <PlatformTelemetry />
       <GlobalIncomingCallManager />
       <AppRoutes />
     </Stage44ErrorBoundary>

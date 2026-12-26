@@ -240,3 +240,32 @@ button:disabled{cursor:not-allowed;opacity:.65}
 .kl-member-pro .message-bubble .stage30-edit button{margin:7px 6px 0 0;padding:5px 11px;border:1px solid #ffffff55;border-radius:999px;background:#ffffff20;color:inherit;font-size:11px}
 .kl-member-pro .message-theirs .stage30-edit button{border-color:#e7e0ef;background:#f8f5fc;color:#5d4d78}
 .kl-member-pro .message-bubble .stage30-edit button:disabled{opacity:.5;cursor:not-allowed}
+
+
+/* Stage 66B — grouped member navigation and compact mobile quick bar */
+.stage32-member-menu>summary{gap:7px}
+.stage32-member-dropdown{min-width:250px;padding:7px}
+.stage32-member-group{padding:3px 0 6px;border-bottom:1px solid #f0edf6}
+.stage32-member-group:last-child{border-bottom:0;padding-bottom:1px}
+.stage32-member-group .stage32-menu-label{display:flex;align-items:center;gap:7px;padding:10px 10px 5px;margin:0;border:0;color:#8878a8}
+.stage32-member-group .stage32-menu-label svg{color:#8b70c8}
+.stage32-member-group>a{padding:8px 10px;font-size:11px}
+.stage32-member-group>a svg{color:#8066c9}
+.stage32-member-group>a:hover{background:#f3efff}
+.stage43-mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+.stage43-mobile-nav>button{position:relative;display:flex;flex:1;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:49px;max-width:90px;padding:5px 4px;border:0;border-radius:12px;background:transparent;color:#796e8c;font-size:10px;font-weight:750;cursor:pointer}
+.stage43-mobile-nav>button:hover,.stage43-mobile-nav>button.is-active{color:#6746bb;background:#f3eeff}
+.stage43-mobile-nav>button:focus-visible,.stage43-mobile-nav>a:focus-visible{outline:3px solid #a58ce8;outline-offset:2px}
+@media(max-width:850px){
+ .stage32-header .stage32-member-dropdown{width:100%;padding:5px 8px}
+ .stage32-header .stage32-member-group{padding-bottom:4px}
+ .stage32-header .stage32-member-group .stage32-menu-label{padding:9px 12px 5px}
+ .stage32-header .stage32-member-group>a{padding:10px 12px}
+ .stage43-mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-content:stretch}
+ .stage43-mobile-nav>a,.stage43-mobile-nav>button{max-width:none;min-width:0}
+}
+@media(max-width:380px){
+ .stage43-mobile-nav{gap:0;padding-left:5px;padding-right:5px}
+ .stage43-mobile-nav>a,.stage43-mobile-nav>button{font-size:9px}
+ .stage43-mobile-nav svg{width:18px;height:18px}
+}

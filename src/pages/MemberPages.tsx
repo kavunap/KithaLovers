@@ -1,6 +1,6 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, BarChart3, Bookmark, Compass, Eye, EyeOff, Heart, MessageCircle, ShieldCheck, Sparkles, UserRound, Users } from 'lucide-react';
+import { ArrowRight, BarChart3, Bookmark, Compass, Eye, EyeOff, Heart, MessageCircle, Phone, ShieldCheck, Sparkles, UserRound, Users } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import type { ActivitySummary } from '../lib/app-types';
 import { compatibilityFor, type DiscoverProfile } from '../lib/profile-utils';
@@ -161,7 +161,7 @@ export function MemberDashboardPage({ HeaderComponent }: { HeaderComponent: Comp
         {recommended.length ? <div className="stage37-recommendations">{recommended.map(({person,score,shared})=><Link to={`/members/${person.id}`} className="stage37-recommendation" key={person.id}><div className="stage37-recommendation-photo">{person.photo_url?<img loading="lazy" decoding="async" src={person.photo_url} alt=""/>:<UserRound size={32}/>}</div><div className="stage37-recommendation-info"><strong>{person.display_name}</strong><small>{person.city || person.country || 'KithaLovers member'}</small><span className="stage37-score">{score}% profile compatibility</span>{shared.length>0&&<small>{shared.slice(0,3).join(' · ')}</small>}</div></Link>)}</div> : <p className="stage37-empty">New recommendations will appear as members join and complete their profiles.</p>}
         <p className="stage37-disclaimer">Compatibility reflects shared profile information, not a prediction of relationship success.</p>
       </section>
-      <section className="stage37-quick" aria-label="Quick actions"><Link to="/discover"><Compass size={18}/> Discover</Link><Link to="/connections"><MessageCircle size={18}/> Messages</Link><Link to="/favorites"><Bookmark size={18}/> Favorites</Link><Link to="/profile-setup"><UserRound size={18}/> My profile</Link></section>
+      <section className="stage37-quick" aria-label="Quick actions"><Link to="/discover"><Compass size={18}/> Discover</Link><Link to="/connections"><MessageCircle size={18}/> Messages</Link><Link to="/call-history"><Phone size={18}/> Call history</Link><Link to="/favorites"><Bookmark size={18}/> Favorites</Link><Link to="/profile-setup"><UserRound size={18}/> My profile</Link></section>
     </>}
   </main></div>;
 }

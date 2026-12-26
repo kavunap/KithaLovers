@@ -9,7 +9,7 @@ import HeaderMobileNavigation from './header/HeaderMobileNavigation';
 
 function Header() {
   const { sessionEmail, isAdmin, requestCount, unreadCount, notificationCount, setNotificationCount } = useHeaderSession();
-  const { open, alertsOpen, toggleNavigation, toggleAlerts, closeNavigation } = useHeaderNavigation();
+  const { open, alertsOpen, toggleNavigation, openNavigation, toggleAlerts, closeNavigation } = useHeaderNavigation();
   const { signingOut, logout } = useHeaderLogout();
   const { recentAlerts, alertsError, alertsBusy, markAlertRead, markAllAlertsRead } = useHeaderAlerts(sessionEmail, setNotificationCount);
 
@@ -41,6 +41,7 @@ function Header() {
       unreadCount={unreadCount}
       notificationCount={notificationCount}
       onClose={closeNavigation}
+      onOpenNavigation={openNavigation}
     />
   </>;
 }

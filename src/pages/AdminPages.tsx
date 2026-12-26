@@ -1,15 +1,19 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Heart, MessageCircle, ShieldCheck, Users, Flag, Ban, LoaderCircle, Trash2, BadgeCheck, BarChart3 } from 'lucide-react';
+import { Heart, MessageCircle, ShieldCheck, Users, Flag, Ban, LoaderCircle, Trash2, BadgeCheck, BarChart3, Activity, PhoneCall, Wallet, UserPlus, Radio, CreditCard } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 type AdminPageProps = { HeaderComponent: ComponentType };
 
+type DailyMetric = { day: string; total: number };
 type AdminOverview = {
   members: number; suspended: number; matches: number; messages: number;
   pending_reports: number; pending_verifications: number; pending_deletions: number;
-  active_7d: number; registrations: {day:string; total:number}[];
-  messages_daily: {day:string; total:number}[];
+  active_7d: number; registrations: DailyMetric[]; messages_daily: DailyMetric[];
+  new_today: number; new_7d: number; new_30d: number; online_now: number;
+  calls_30d: number; calls_failed_30d: number; calls_active_now: number;
+  paid_members_active: number; pending_payments: number; revenue_30d_rwf: number;
+  email_failed_24h: number; calls_daily: DailyMetric[]; revenue_daily: DailyMetric[];
 };
 export function AdminDashboardPage({ HeaderComponent }: AdminPageProps) {
   const navigate = useNavigate();
@@ -33,21 +37,21 @@ export function AdminDashboardPage({ HeaderComponent }: AdminPageProps) {
     let active=true;
     const load=async()=>{
       setLoading(true);setError('');
-      const {data,error:rpcError}=await supabase!.rpc('admin_dashboard_overview');
+      const {data,error:rpcError}=await supabase!.rpc('admin_command_center_overview');
       if(!active)return;
-      if(rpcError)setError(`Could not load analytics: ${rpcError.message}. Apply Stage 40 SQL migration.`);
+      if(rpcError)setError(`Could not load command center analytics: ${rpcError.message}. Apply the Stage 62 SQL migration.`);
       else setOverview(data as AdminOverview);
       setLoading(false);
     };
     void load();
     return ()=>{active=false;};
   },[allowed]);
-  const [range,setRange] = useState<'registrations'|'messages'>('registrations');
+  const [range,setRange] = useState<'registrations'|'messages'|'calls'|'revenue'>('registrations');
   const [refreshing,setRefreshing] = useState(false);
   const refresh = async () => {
     if (!supabase || !allowed) return;
     setRefreshing(true);setError('');
-    const {data,error:rpcError}=await supabase.rpc('admin_dashboard_overview');
+    const {data,error:rpcError}=await supabase.rpc('admin_command_center_overview');
     if(rpcError)setError(`Could not refresh analytics: ${rpcError.message}`);
     else setOverview(data as AdminOverview);
     setRefreshing(false);
@@ -62,9 +66,11 @@ export function AdminDashboardPage({ HeaderComponent }: AdminPageProps) {
     {label:'Verifications',value:overview.pending_verifications,Icon:BadgeCheck,tone:'violet',detail:'Pending requests'},
     {label:'Deletion requests',value:overview.pending_deletions,Icon:Trash2,tone:'slate',detail:'Account requests'}
   ] : [];
-  const chartRows = overview ? (range==='registrations'?overview.registrations:overview.messages_daily) : [];
+  const chartRows = overview ? (range==='registrations'?overview.registrations:range==='messages'?overview.messages_daily:range==='calls'?overview.calls_daily:overview.revenue_daily) : [];
   const maxChart = Math.max(1,...chartRows.map(r=>r.total));
   const totalChart = chartRows.reduce((sum,r)=>sum+r.total,0);
+  const chartHeading = range==='registrations'?'New registrations':range==='messages'?'Messages sent':range==='calls'?'Calls started':'Membership revenue';
+  const chartTotal = range==='revenue'?`RWF ${totalChart.toLocaleString()}`:totalChart.toLocaleString();
   return <div className="app-page"><HeaderComponent/><main className="wrap stage40-redesign">
     <section className="s40-hero">
       <div className="s40-hero-glow"/>
@@ -82,15 +88,25 @@ export function AdminDashboardPage({ HeaderComponent }: AdminPageProps) {
       {overview && <>
         <div className="s40-section-heading"><div><span className="s40-overline">AT A GLANCE</span><h2>Platform overview</h2><p>Key numbers across your community</p></div><span className="s40-section-pill">8 key indicators</span></div>
         <div className="s40-stat-grid">{stats.map(({label,value,Icon,tone,detail})=><article className={`s40-stat s40-${tone}`} key={label}><div className="s40-stat-head"><span className="s40-stat-icon"><Icon size={20}/></span><span className="s40-stat-spark">●</span></div><div className="s40-stat-value">{value.toLocaleString()}</div><div className="s40-stat-label">{label}</div><div className="s40-stat-detail">{detail}</div></article>)}</div>
+        <div className="s40-section-heading s62-pulse-heading"><div><span className="s40-overline">LIVE OPERATIONS</span><h2>Operational pulse</h2><p>Recent growth, presence, calling and membership activity</p></div><span className="s62-updated"><Activity size={14}/> Latest database snapshot</span></div>
+        <div className="s62-stat-grid">
+          <article><span className="s62-stat-icon s62-violet"><UserPlus size={19}/></span><strong>{overview.new_today.toLocaleString()}</strong><b>New today</b><small>{overview.new_7d.toLocaleString()} in the last 7 days · {overview.new_30d.toLocaleString()} in 30 days</small></article>
+          <article><span className="s62-stat-icon s62-green"><Radio size={19}/></span><strong>{overview.online_now.toLocaleString()}</strong><b>Recently online</b><small>Heartbeat recorded in the last 2 minutes · {overview.active_7d.toLocaleString()} active in 7 days</small></article>
+          <article><span className="s62-stat-icon s62-blue"><PhoneCall size={19}/></span><strong>{overview.calls_30d.toLocaleString()}</strong><b>Calls in 30 days</b><small>{overview.calls_active_now.toLocaleString()} active now · {overview.calls_failed_30d.toLocaleString()} missed or rejected</small></article>
+          <article><span className="s62-stat-icon s62-pink"><Heart size={19}/></span><strong>{overview.paid_members_active.toLocaleString()}</strong><b>Active paid members</b><small>Current active Premium and VIP subscriptions</small></article>
+          <article><span className="s62-stat-icon s62-amber"><CreditCard size={19}/></span><strong>{overview.pending_payments.toLocaleString()}</strong><b>Pending payments</b><small>Membership transactions awaiting review or completion</small></article>
+          <article><span className="s62-stat-icon s62-teal"><Wallet size={19}/></span><strong>RWF {overview.revenue_30d_rwf.toLocaleString()}</strong><b>Collected in 30 days</b><small>Successful membership payments by paid date</small></article>
+          <article><span className="s62-stat-icon s62-red"><Activity size={19}/></span><strong>{overview.email_failed_24h.toLocaleString()}</strong><b>Email delivery failures</b><small>Failed notification attempts in the last 24 hours</small></article>
+        </div>
         <div className="s40-section-heading s40-activity-heading"><div><span className="s40-overline">ACTIVITY & GROWTH</span><h2>Community trends</h2><p>Daily activity across the last two weeks</p></div></div>
         <section className="s40-analytics">
-          <div className="s40-analytics-top"><div><span className="s40-overline">{range==='registrations'?'MEMBER GROWTH':'ENGAGEMENT'}</span><h3>{range==='registrations'?'New registrations':'Messages sent'}</h3><div className="s40-analytics-total">{totalChart.toLocaleString()} <span>in 14 days</span></div></div><div className="s40-switch" role="group" aria-label="Chart metric"><button className={range==='registrations'?'active':''} onClick={()=>setRange('registrations')}>Registrations</button><button className={range==='messages'?'active':''} onClick={()=>setRange('messages')}>Messages</button></div></div>
-          <div className="s40-plot" role="img" aria-label={chartRows.map(r=>`${r.day}: ${r.total}`).join(', ')}><div className="s40-gridlines"><span/><span/><span/><span/></div>{chartRows.map(r=><div className="s40-column" key={r.day} title={`${r.day}: ${r.total}`}><div className="s40-column-count">{r.total}</div><div className="s40-column-track"><div className="s40-column-bar" style={{height:`${r.total===0?0:Math.max(5,r.total/maxChart*100)}%`}}/></div><span className="s40-column-date">{r.day.slice(5)}</span></div>)}</div>
-          <div className="s40-chart-footer"><span>Daily totals · UTC dates</span><span>Source: live platform analytics</span></div>
+          <div className="s40-analytics-top"><div><span className="s40-overline">{range==='registrations'?'MEMBER GROWTH':range==='messages'?'ENGAGEMENT':range==='calls'?'CALL ACTIVITY':'MEMBERSHIP REVENUE'}</span><h3>{chartHeading}</h3><div className="s40-analytics-total">{chartTotal} <span>in 14 days</span></div></div><div className="s40-switch" role="group" aria-label="Chart metric"><button className={range==='registrations'?'active':''} onClick={()=>setRange('registrations')}>Registrations</button><button className={range==='messages'?'active':''} onClick={()=>setRange('messages')}>Messages</button><button className={range==='calls'?'active':''} onClick={()=>setRange('calls')}>Calls</button><button className={range==='revenue'?'active':''} onClick={()=>setRange('revenue')}>Revenue</button></div></div>
+          <div className="s40-plot" role="img" aria-label={chartRows.map(r=>`${r.day}: ${r.total}`).join(', ')}><div className="s40-gridlines"><span/><span/><span/><span/></div>{chartRows.map(r=><div className="s40-column" key={r.day} title={`${r.day}: ${r.total}`}><div className="s40-column-count">{range==='revenue'?(r.total>=1000000?`${(r.total/1000000).toFixed(1)}m`:r.total>=1000?`${Math.round(r.total/1000)}k`:r.total):r.total}</div><div className="s40-column-track"><div className="s40-column-bar" style={{height:`${r.total===0?0:Math.max(5,r.total/maxChart*100)}%`}}/></div><span className="s40-column-date">{r.day.slice(5)}</span></div>)}</div>
+          <div className="s40-chart-footer"><span>Daily totals · database dates{range==='revenue'?' · RWF':''}</span><span>Aggregate metrics only · no private message content</span></div>
         </section>
         <div className="s40-section-heading s40-actions-heading"><div><span className="s40-overline">WORKSPACE</span><h2>Management shortcuts</h2><p>Jump straight into daily operations</p></div></div>
-        <div className="s40-shortcuts"><Link to="/admin/users"><Users size={20}/><span><strong>Member management</strong><small>Accounts and suspensions</small></span><span className="s40-arrow">↗</span></Link><Link to="/admin/moderation"><Flag size={20}/><span><strong>Moderation reports</strong><small>Review flagged activity</small></span><span className="s40-arrow">↗</span></Link><Link to="/admin/verifications"><BadgeCheck size={20}/><span><strong>Verification requests</strong><small>Trust and identity reviews</small></span><span className="s40-arrow">↗</span></Link><Link to="/admin/deletion-requests"><Trash2 size={20}/><span><strong>Deletion requests</strong><small>Account data requests</small></span><span className="s40-arrow">↗</span></Link><Link to="/admin/audit-logs"><BarChart3 size={20}/><span><strong>Audit logs</strong><small>Administrative activity</small></span><span className="s40-arrow">↗</span></Link></div>
-        <p className="s40-disclaimer">Active members are accounts with recorded presence in the past seven days. Analytics contain aggregate counts only — no private message content.</p>
+        <div className="s40-shortcuts"><Link to="/admin/monitoring"><Activity size={20}/><span><strong>System monitoring</strong><small>Errors, service health and incidents</small></span><span className="s40-arrow">↗</span></Link><Link to="/admin/users"><Users size={20}/><span><strong>Member management</strong><small>Accounts and suspensions</small></span><span className="s40-arrow">↗</span></Link><Link to="/admin/moderation"><Flag size={20}/><span><strong>Moderation reports</strong><small>Review flagged activity</small></span><span className="s40-arrow">↗</span></Link><Link to="/admin/message-access"><ShieldCheck size={20}/><span><strong>Message access</strong><small>Controlled investigations and access audit</small></span><span className="s40-arrow">↗</span></Link><Link to="/admin/verifications"><BadgeCheck size={20}/><span><strong>Verification requests</strong><small>Trust and identity reviews</small></span><span className="s40-arrow">↗</span></Link><Link to="/admin/deletion-requests"><Trash2 size={20}/><span><strong>Deletion requests</strong><small>Account data requests</small></span><span className="s40-arrow">↗</span></Link><Link to="/admin/audit-logs"><BarChart3 size={20}/><span><strong>Audit logs</strong><small>Administrative activity</small></span><span className="s40-arrow">↗</span></Link><Link to="/admin/membership-payments"><CreditCard size={20}/><span><strong>Membership payments</strong><small>Review payment submissions</small></span><span className="s40-arrow">↗</span></Link><Link to="/admin/platform-configuration"><Activity size={20}/><span><strong>Platform configuration</strong><small>Central feature flags and availability settings</small></span><span className="s40-arrow">↗</span></Link></div>
+        <p className="s40-disclaimer">Presence metrics count recent server-recorded activity and do not expose individual members’ private last-seen settings. Revenue includes successful membership transactions only. Analytics are aggregate-only and never include private message content.</p>
       </>}
     </>}
   </main></div>;
@@ -159,7 +175,7 @@ export function AdminModerationPage({ HeaderComponent }: AdminPageProps) {
   if (checking) return <div className="app-page"><HeaderComponent/><main className="wrap moderation-page"><p>Checking moderator access…</p></main></div>;
   if (!allowed) return <div className="app-page"><HeaderComponent/><main className="wrap moderation-page"><div className="app-title"><div><div className="eyebrow">KithaLovers safety</div><h1>Moderator access required</h1><p>{notice || 'This page is only available to authorized moderators.'}</p></div></div><Link to="/" className="button button-small">Return home</Link></main></div>;
   return <div className="app-page"><HeaderComponent/><main className="discover-app wrap moderation-page kl-admin-pro">
-    <div className="app-title"><div><div className="eyebrow">Trust & safety · Case management</div><h1>Moderation dashboard</h1><p>Search, triage and resolve member reports with a clear audit-friendly workflow.</p></div><button className="button button-small button-outline" onClick={() => void loadReports()} disabled={loading}><LoaderCircle size={15} className={loading ? 'spin' : ''}/> Refresh</button></div>
+    <div className="app-title"><div><div className="eyebrow">Trust & safety · Case management</div><h1>Moderation dashboard</h1><p>Search, triage and resolve member reports with a clear audit-friendly workflow.</p></div><Link to="/admin/message-access" className="button button-small button-outline"><ShieldCheck size={15}/> Message access</Link><button className="button button-small button-outline" onClick={() => void loadReports()} disabled={loading}><LoaderCircle size={15} className={loading ? 'spin' : ''}/> Refresh</button></div>
     <section className="connection-section moderation-panel">
       <div className="s41-summary"><div><strong>{reports.length}</strong><span>Loaded cases</span></div><div><strong>{reports.filter(r=>r.status==='open').length}</strong><span>Open</span></div><div><strong>{reports.filter(r=>r.status==='reviewing').length}</strong><span>Under review</span></div><div><strong>{reports.filter(r=>r.status==='resolved').length}</strong><span>Resolved</span></div></div>
       <div className="moderation-toolbar s41-toolbar"><label>Report status<select value={filter} onChange={e => setFilter(e.target.value as typeof filter)}><option value="open">Open</option><option value="reviewing">Under review</option><option value="resolved">Resolved</option><option value="dismissed">Dismissed</option><option value="all">All statuses</option></select></label><label>Search cases<input value={search} onChange={e=>{setSearch(e.target.value);setPage(1);}} placeholder="Reason, member, details or ID" /></label><label>Sort<select value={sort} onChange={e=>setSort(e.target.value as typeof sort)}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label><span className="moderation-count">{visibleReports.length} matching</span></div>

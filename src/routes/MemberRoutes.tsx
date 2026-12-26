@@ -2,6 +2,7 @@ import type { RouteObject } from 'react-router-dom';
 import AppHeader from '../components/AppHeader';
 import { ProtectedConnections } from '../pages/ConnectionPages';
 import { ProtectedMessages } from '../pages/ProtectedMessages';
+import { CallHistoryPage } from '../pages/CallHistoryPage';
 import {
   ProtectedDiscover,
   ProtectedFavorites,
@@ -25,6 +26,7 @@ const memberRoutes: RouteObject[] = [
   { path: '/members/:memberId', element: <MemberProfilePage HeaderComponent={AppHeader} /> },
   { path: '/connections', element: <ProtectedConnections HeaderComponent={AppHeader} /> },
   { path: '/messages/:matchId', element: <ProtectedMessages HeaderComponent={AppHeader} /> },
+  { path: '/call-history', element: <CallHistoryPage HeaderComponent={AppHeader} /> },
 ];
 
 export default memberRoutes;

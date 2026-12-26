@@ -110,3 +110,64 @@ The administrator page implementations are grouped in `src/pages/AdminPages.tsx`
 6. Confirm `call_sessions` is included in the `supabase_realtime` publication. The migration attempts to add it automatically.
 
 Calls are limited to the two authenticated members of the same unblocked match. Browser microphone/camera permissions are required. LiveKit Cloud Build is currently $0/month and its media transport allowance includes 5,000 WebRTC participant minutes, 100 concurrent connections, and 50 GB downstream transfer per month; quotas and pricing can change, so monitor usage in the LiveKit dashboard. This feature currently rings the recipient while they have the matching conversation open; app-wide incoming-call notifications and push notifications are a follow-on improvement.
+
+
+## Stage 62 — Central Admin Command Center
+
+Stage 62 extends the existing `/admin/dashboard` instead of creating a duplicate admin area. It retains the Stage 40 overview and adds aggregate operational metrics for registrations, recently active members, calls, paid memberships, pending membership payments, successful payment revenue, and failed email notifications. The activity chart now supports registrations, messages, calls, and membership revenue. A shortcut to membership payment review is also included.
+
+### Upgrade
+
+1. Keep a backup of the currently working Stage 61A project and your existing `.env.local` file. Extract this Stage 62 package into a separate working folder.
+2. In Supabase SQL Editor, run `supabase/stage62_admin_command_center.sql` after the existing Stage 40, 48, 50, 55, and related migrations have been applied. The function expects the existing profiles, presence, calls, membership, payment, email log, reports, verification, and deletion-request tables.
+3. Run `npm install` and `npm run build`.
+4. Sign in with an account whose server-managed `app_metadata.role` is `admin`, then open `/admin/dashboard`.
+5. Refresh the dashboard and verify the aggregate indicators and all four chart modes. Compare payment and call metrics against the corresponding admin pages and database records.
+
+### Security and privacy
+
+- The new analytics function is `SECURITY DEFINER`, fixes its search path, and checks the administrator role from the verified JWT on the server.
+- It returns aggregate counts and totals only. It does not return message bodies, call room identifiers, participant identities, or individual presence rows.
+- Presence counts are internal aggregate activity indicators; member-level online/last-seen privacy preferences are not changed.
+- Revenue counts only successful membership transactions with a recorded `paid_at` timestamp. Pending payments are counted separately.
+- No existing RLS policy, member workflow, payment workflow, or private conversation permission is changed by this migration.
+
+### Stage 62 validation
+
+- Confirm a non-admin account cannot load the dashboard analytics RPC.
+- Confirm an administrator can load and manually refresh the dashboard.
+- Confirm the registration, message, call, and revenue chart selectors all render.
+- Confirm the pending reports, verification, deletion, and payment counts are consistent with their existing admin pages.
+- Confirm member accounts still cannot read other members' private messages or call-session records.
+
+## Stage 64 — Advanced Member Administration
+
+Stage 64 upgrades `/admin/users` into a member administration workspace while retaining the existing account-suspension workflow. It adds member detail panels, account/verification/membership filters, pagination, CSV export, recent payment summaries, aggregate member activity, and guarded bulk suspension/reactivation. Bulk operations are limited to 50 accounts, require a reason for suspension, and cannot target the signed-in administrator account.
+
+### Upgrade
+
+1. Keep a backup of the working Stage 63 project and your `.env.local` file. Extract this Stage 64 ZIP into a separate folder and copy `.env.local` into it.
+2. In Supabase SQL Editor, run `supabase/stage64_member_administration.sql` after Stages 9, 10, 21, 26, 48, 50, 62 and 63 have been applied.
+3. Run `npm install` and `npm run build`.
+4. Sign in with an account whose server-managed `app_metadata.role` is `admin` and open `/admin/users`.
+5. Test directory search and filters, member detail panels, CSV export, single-account suspension/reactivation, and a small bulk operation using test accounts.
+6. Open `/admin/audit-logs` and confirm suspension/reactivation and verification decisions are recorded.
+
+### Data and security
+
+- The new snapshot RPC is administrator-only and returns activity counts, subscription/payment summaries, the latest verification decision metadata, and an administrator-only last-activity timestamp. It does not return message bodies, call room details, payment references, or verification evidence paths.
+- The bulk account RPC checks the admin JWT on the server, rejects self-targeting, validates every selected member, limits batches to 50, and requires a meaningful reason for suspension.
+- Existing Stage 9 profile suspension guards and Stage 10 audit triggers remain responsible for enforcing and recording account status changes.
+- Stage 64 extends the Stage 10 audit vocabulary and adds an audit trigger for approved/rejected profile verification decisions.
+- Verification decisions continue to be processed through the existing `/admin/verifications` workflow. Membership payment approval continues to use the existing payment review workflow; Stage 64 only displays payment summaries.
+- The directory loads the latest 500 member records. CSV export contains member identifiers and administrative activity fields; store exported files securely.
+
+### Stage 64 validation
+
+- Confirm a non-admin cannot call either Stage 64 RPC.
+- Confirm admin detail panels show profile, activity, verification and membership/payment summaries from real records.
+- Confirm private message bodies, call room identifiers, payment references and verification evidence paths are not returned by the snapshot RPC.
+- Confirm a suspension requires a reason, cannot suspend the current administrator, and is reflected in discovery/account enforcement.
+- Confirm reactivation clears the suspension reason and timestamp.
+- Confirm bulk operations reject more than 50 IDs and reject unknown IDs.
+- Confirm verification approvals/rejections and account suspension/reactivation appear in the admin audit log.

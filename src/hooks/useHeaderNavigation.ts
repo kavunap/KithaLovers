@@ -4,6 +4,7 @@ export type HeaderNavigationState = {
   open: boolean;
   alertsOpen: boolean;
   toggleNavigation: () => void;
+  openNavigation: () => void;
   toggleAlerts: () => void;
   closeNavigation: () => void;
 };
@@ -29,6 +30,11 @@ export default function useHeaderNavigation(): HeaderNavigationState {
     setOpen(value => !value);
   }, []);
 
+  const openNavigation = useCallback(() => {
+    setOpen(true);
+    setAlertsOpen(false);
+  }, []);
+
   const toggleAlerts = useCallback(() => {
     setAlertsOpen(value => !value);
   }, []);
@@ -38,5 +44,5 @@ export default function useHeaderNavigation(): HeaderNavigationState {
     setAlertsOpen(false);
   }, []);
 
-  return { open, alertsOpen, toggleNavigation, toggleAlerts, closeNavigation };
+  return { open, alertsOpen, toggleNavigation, openNavigation, toggleAlerts, closeNavigation };
 }
