@@ -1,4 +1,4 @@
-import { Component, useEffect, type ErrorInfo, type ReactNode } from 'react';
+import { Component, useEffect, useState, type ErrorInfo, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
 import { PresenceHeartbeat } from './presence/Presence';
@@ -37,7 +37,7 @@ class Stage44ErrorBoundary extends Component<{ children: ReactNode }, Stage44Bou
 }
 
 function PlatformMaintenanceGate() {
-  const [checking, setChecking] = React.useState(true);
+  const [checking, setChecking] = useState(true);
   const [maintenance, setMaintenance] = React.useState(false);
 
   useEffect(() => {
