@@ -80,3 +80,13 @@
 .kl-call-network-status[data-quality="good"] .kl-call-network-quality{color:#c9e6a0}
 .kl-call-network-status[data-quality="poor"] .kl-call-network-quality,.kl-call-network-status[data-quality="lost"] .kl-call-network-quality,.kl-call-network-status.is-warning .kl-call-network-connection{color:#ffd18a}
 @media(max-width:600px){.kl-call-network-status{top:58px;left:9px;gap:7px;padding:6px 9px;font-size:.7rem}}
+
+
+/* Stage 68: global maintenance mode experience */
+.kl-platform-gate-loading{min-height:100vh;display:grid;place-items:center;padding:24px;color:var(--muted,#687386);background:var(--page-bg,#faf8fc)}
+.kl-platform-maintenance{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 10%,rgba(173,145,224,.18),transparent 34%),radial-gradient(circle at 90% 85%,rgba(217,180,221,.2),transparent 32%),var(--page-bg,#faf8fc)}
+.kl-platform-maintenance-card{width:min(100%,520px);padding:clamp(28px,6vw,52px);border:1px solid var(--border-color,rgba(100,80,130,.16));border-radius:26px;background:var(--surface,#fff);box-shadow:0 24px 70px rgba(47,31,73,.1);text-align:center}
+.kl-platform-maintenance-icon{width:66px;height:66px;margin:0 auto 22px;display:grid;place-items:center;border-radius:20px;background:#f0eafa;color:#7651a8}
+.kl-platform-maintenance-eyebrow{margin:0 0 12px;color:#8060a8;font-size:.7rem;font-weight:800;letter-spacing:.14em}
+.kl-platform-maintenance-card h1{margin:0;color:var(--text-color,#292333);font-size:clamp(2rem,6vw,2.8rem);letter-spacing:-.04em}
+.kl-platform-maintenance-card>p:not(.kl-platform-maintenance-eyebrow){margin:14px 0 24px;color:var(--muted,#687386);line-height:1.7}
