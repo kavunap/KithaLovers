@@ -6,6 +6,7 @@ import AppRoutes from './routes/AppRoutes';
 import { GlobalIncomingCallManager } from './components/messaging/GlobalIncomingCallManager';
 import { PlatformTelemetry } from './components/PlatformTelemetry';
 import { recordPlatformEvent } from './lib/platform-monitoring';
+import { supabase } from './lib/supabase';
 
 // Keep navigation predictable when moving between pages.
 function NavigationScrollManager() {
@@ -35,6 +36,44 @@ class Stage44ErrorBoundary extends Component<{ children: ReactNode }, Stage44Bou
   }
 }
 
+function PlatformMaintenanceGate() {
+  const [checking, setChecking] = React.useState(true);
+  const [maintenance, setMaintenance] = React.useState(false);
+
+  useEffect(() => {
+    if (!supabase) { setChecking(false); return; }
+    let alive = true;
+    const refresh = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        if (alive) { setMaintenance(false); setChecking(false); }
+        return;
+      }
+      const { data, error } = await supabase.rpc('platform_member_access_allowed');
+      if (!alive) return;
+      // Fail open on RPC/network errors so a temporary control-plane outage
+      // cannot lock members out. Database RLS/RPC checks remain authoritative.
+      if (!error) setMaintenance(data === false);
+      setChecking(false);
+    };
+    void refresh();
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(() => { void refresh(); });
+    return () => { alive = false; subscription.unsubscribe(); };
+  }, []);
+
+  if (checking) return <div className="kl-platform-gate-loading" role="status">Checking platform availability…</div>;
+  if (maintenance) return <main className="kl-platform-maintenance" role="status">
+    <div className="kl-platform-maintenance-card">
+      <span className="kl-platform-maintenance-icon"><ShieldCheck size={30}/></span>
+      <p className="kl-platform-maintenance-eyebrow">KITHALOVERS · TEMPORARILY UNAVAILABLE</p>
+      <h1>We’ll be back soon.</h1>
+      <p>We’re carrying out platform maintenance to improve your experience. Please check back shortly.</p>
+      <button type="button" className="button" onClick={() => window.location.reload()}>Check again</button>
+    </div>
+  </main>;
+  return <AppRoutes />;
+}
+
 export default function App() {
   return (
     <Stage44ErrorBoundary>
@@ -42,7 +81,7 @@ export default function App() {
       <PresenceHeartbeat />
       <PlatformTelemetry />
       <GlobalIncomingCallManager />
-      <AppRoutes />
+      <PlatformMaintenanceGate />
     </Stage44ErrorBoundary>
   );
 }
