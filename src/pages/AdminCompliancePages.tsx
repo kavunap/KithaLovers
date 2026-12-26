@@ -6,7 +6,16 @@ import { supabase } from '../lib/supabase';
 type AdminPageProps = { HeaderComponent: ComponentType };
 
 export function AdminAuditLogsPage({ HeaderComponent }: AdminPageProps) {
-  type AuditRow = { id: string; actor_id: string | null; action: string; target_type: string; target_id: string | null; details: Record<string, unknown>; created_at: string };
+  type AuditRow = {
+    id: string;
+    actor_id: string | null;
+    action: string;
+    target_type: string;
+    target_id: string | null;
+    details: Record<string, unknown>;
+    created_at: string;
+    source: 'moderation_and_operations' | 'platform_configuration';
+  };
   const navigate = useNavigate();
   const [checking, setChecking] = useState(true);
   const [allowed, setAllowed] = useState(false);
@@ -16,6 +25,7 @@ export function AdminAuditLogsPage({ HeaderComponent }: AdminPageProps) {
   const [notice, setNotice] = useState('');
   const [search, setSearch] = useState('');
   const [actionFilter, setActionFilter] = useState('all');
+  const [sourceFilter, setSourceFilter] = useState<'all' | AuditRow['source']>('all');
   const [fromDate, setFromDate] = useState('');
   const [toDate, setToDate] = useState('');
 
@@ -37,60 +47,116 @@ export function AdminAuditLogsPage({ HeaderComponent }: AdminPageProps) {
   async function loadLogs() {
     if (!supabase || !allowed) return;
     setLoading(true); setNotice('');
-    const { data, error } = await supabase.from('admin_audit_logs')
-      .select('id,actor_id,action,target_type,target_id,details,created_at')
-      .order('created_at', { ascending: false }).limit(1000);
-    if (error) { setNotice(`Could not load audit logs: ${error.message}`); setLoading(false); return; }
-    const auditRows = (data ?? []) as AuditRow[];
+    const { data, error } = await supabase.rpc('admin_unified_audit_log', { p_limit: 2000 });
+    if (error) {
+      setNotice(\`Could not load the unified audit feed: \${error.message}. Apply the Stage 69 SQL migration and refresh.\`);
+      setRows([]);
+      setNames({});
+      setLoading(false);
+      return;
+    }
+    const auditRows = (Array.isArray(data) ? data : []) as AuditRow[];
     setRows(auditRows);
-    const ids = [...new Set(auditRows.flatMap(r => [r.actor_id, r.target_id]).filter((id): id is string => Boolean(id)))];
+    const ids = [...new Set(auditRows.flatMap(row => [
+      row.actor_id,
+      row.target_type === 'profile' ? row.target_id : null,
+    ]).filter((id): id is string => Boolean(id)))];
     if (ids.length) {
-      const { data: profiles } = await supabase.from('profiles').select('id,display_name').in('id', ids);
-      setNames(Object.fromEntries((profiles ?? []).map(p => [p.id, p.display_name || 'Member'])));
+      const { data: profiles, error: profileError } = await supabase
+        .from('profiles').select('id,display_name').in('id', ids);
+      if (!profileError) {
+        setNames(Object.fromEntries((profiles ?? []).map(profile => [profile.id, profile.display_name || 'Member'])));
+      }
     } else setNames({});
     setLoading(false);
   }
+
   useEffect(() => { if (allowed) void loadLogs(); }, [allowed]);
 
   const filtered = rows.filter(row => {
     if (actionFilter !== 'all' && row.action !== actionFilter) return false;
+    if (sourceFilter !== 'all' && row.source !== sourceFilter) return false;
     const date = row.created_at.slice(0, 10);
     if (fromDate && date < fromDate) return false;
     if (toDate && date > toDate) return false;
     const needle = search.trim().toLowerCase();
     if (!needle) return true;
-    return [row.action, row.target_type, row.actor_id ?? '', row.target_id ?? '', names[row.actor_id ?? ''] ?? '', names[row.target_id ?? ''] ?? '', JSON.stringify(row.details ?? {})].join(' ').toLowerCase().includes(needle);
+    return [
+      row.action, row.target_type, row.source, row.actor_id ?? '', row.target_id ?? '',
+      names[row.actor_id ?? ''] ?? '', names[row.target_id ?? ''] ?? '',
+      JSON.stringify(row.details ?? {}),
+    ].join(' ').toLowerCase().includes(needle);
   });
 
+  const configurationCount = rows.filter(row => row.source === 'platform_configuration').length;
+  const operationsCount = rows.length - configurationCount;
+
   function exportCsv() {
-    const fields = ['created_at', 'action', 'actor_id', 'actor_name', 'target_type', 'target_id', 'target_name', 'details'];
-    const quote = (value: unknown) => `"${String(value ?? '').replace(/"/g, '""')}"`;
-    const lines = [fields.map(quote).join(','), ...filtered.map(row => [row.created_at, row.action, row.actor_id, names[row.actor_id ?? ''] ?? '', row.target_type, row.target_id, names[row.target_id ?? ''] ?? '', JSON.stringify(row.details ?? {})].map(quote).join(','))];
-    const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const fields = ['created_at', 'source', 'action', 'actor_id', 'actor_name', 'target_type', 'target_id', 'target_name', 'details'];
+    const quote = (value: unknown) => \`"\${String(value ?? '').replace(/"/g, '""')}"\`;
+    const lines = [
+      fields.map(quote).join(','),
+      ...filtered.map(row => [
+        row.created_at, row.source, row.action, row.actor_id,
+        names[row.actor_id ?? ''] ?? '', row.target_type, row.target_id,
+        row.target_type === 'profile' ? names[row.target_id ?? ''] ?? '' : '',
+        JSON.stringify(row.details ?? {}),
+      ].map(quote).join(',')),
+    ];
+    const blob = new Blob([lines.join('\\r\\n')], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
-    const link = document.createElement('a'); link.href = url; link.download = `kithalovers-audit-logs-${new Date().toISOString().slice(0, 10)}.csv`; link.click(); URL.revokeObjectURL(url);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = \`kithalovers-unified-audit-\${new Date().toISOString().slice(0, 10)}.csv\`;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function targetLabel(row: AuditRow) {
+    if (row.target_type === 'profile') return names[row.target_id ?? ''] || 'Member account';
+    if (row.target_type === 'report') return 'Safety report';
+    if (row.target_type === 'verification') return 'Profile verification';
+    if (row.target_type === 'platform_incident') return 'Operational incident';
+    if (row.target_type === 'platform_configuration') return String(row.details.setting_key || 'Platform setting');
+    return row.target_type.replace(/_/g, ' ');
   }
 
   if (checking) return <div className="app-page"><HeaderComponent/><main className="wrap moderation-page"><p>Checking administrator access…</p></main></div>;
   if (!allowed) return <div className="app-page"><HeaderComponent/><main className="wrap moderation-page"><div className="app-title"><div><div className="eyebrow">Trust & safety</div><h1>Administrator access required</h1><p>{notice || 'This page is only available to administrators.'}</p></div></div><Link to="/" className="button button-small">Return home</Link></main></div>;
   return <div className="app-page"><HeaderComponent/><main className="discover-app wrap moderation-page kl-admin-pro">
-    <div className="app-title"><div><div className="eyebrow">Trust & accountability</div><h1>Admin audit logs</h1><p>Review recorded report-status changes and account suspension or reactivation events.</p></div><div className="audit-actions"><button className="button button-small button-outline" onClick={() => void loadLogs()} disabled={loading}><LoaderCircle size={15} className={loading ? 'spin' : ''}/> Refresh</button><button className="button button-small" onClick={exportCsv} disabled={!filtered.length}>Export CSV</button></div></div>
+    <div className="app-title"><div><div className="eyebrow">Trust & accountability</div><h1>Unified admin audit center</h1><p>Review administrator moderation, member-management, incident and platform-configuration changes from one read-only feed.</p></div><div className="audit-actions"><button className="button button-small button-outline" onClick={() => void loadLogs()} disabled={loading}><LoaderCircle size={15} className={loading ? 'spin' : ''}/> Refresh</button><button className="button button-small" onClick={exportCsv} disabled={!filtered.length}>Export CSV</button></div></div>
     <section className="connection-section moderation-panel">
       <div className="audit-filters">
-        <label>Search<input value={search} onChange={e => setSearch(e.target.value)} placeholder="Admin, member, action or ID" /></label>
-        <label>Action<select value={actionFilter} onChange={e => setActionFilter(e.target.value)}><option value="all">All actions</option><option value="report_status_changed">Report status changed</option><option value="account_suspended">Account suspended</option><option value="account_reactivated">Account reactivated</option></select></label>
+        <label>Search<input value={search} onChange={e => setSearch(e.target.value)} placeholder="Administrator, member, setting, action or ID" /></label>
+        <label>Audit source<select value={sourceFilter} onChange={e => setSourceFilter(e.target.value as typeof sourceFilter)}><option value="all">All sources</option><option value="moderation_and_operations">Moderation & operations</option><option value="platform_configuration">Platform configuration</option></select></label>
+        <label>Action<select value={actionFilter} onChange={e => setActionFilter(e.target.value)}>
+          <option value="all">All actions</option>
+          <option value="report_status_changed">Report status changed</option>
+          <option value="account_suspended">Account suspended</option>
+          <option value="account_reactivated">Account reactivated</option>
+          <option value="verification_approved">Verification approved</option>
+          <option value="verification_rejected">Verification rejected</option>
+          <option value="platform_incident_created">Incident created</option>
+          <option value="platform_incident_updated">Incident updated</option>
+          <option value="platform_configuration_changed">Platform setting changed</option>
+        </select></label>
         <label>From<input type="date" value={fromDate} onChange={e => setFromDate(e.target.value)} /></label>
         <label>To<input type="date" value={toDate} min={fromDate || undefined} onChange={e => setToDate(e.target.value)} /></label>
-        <span className="moderation-count">{filtered.length} record{filtered.length === 1 ? '' : 's'}</span>
+        <span className="moderation-count">{filtered.length} of {rows.length} loaded records</span>
       </div>
-      {loading ? <div className="notice">Loading audit records…</div> : filtered.length === 0 ? <div className="moderation-empty"><ShieldCheck size={28}/><h2>No audit records found</h2><p>Try changing your filters. New report and account moderation actions will appear here after the Stage 10 SQL migration is installed.</p></div> : <div className="moderation-list">{filtered.map(row => <article className="moderation-report" key={row.id}>
-        <div className="moderation-report-top"><div><span className="report-status status-reviewing">{row.action.replace(/_/g, ' ')}</span><p className="moderation-date">{new Date(row.created_at).toLocaleString()}</p></div><span className="moderation-id">#{row.id.slice(0, 8)}</span></div>
-        <div className="audit-record-grid"><div><small>Administrator</small><strong>{names[row.actor_id ?? ''] || 'Administrator'}</strong><code>{row.actor_id ? `${row.actor_id.slice(0, 8)}…` : 'System / unavailable'}</code></div><div><small>Affected {row.target_type}</small><strong>{names[row.target_id ?? ''] || (row.target_id ? 'Member / record' : 'Not specified')}</strong><code>{row.target_id ? `${row.target_id.slice(0, 8)}…` : '—'}</code></div></div>
-        <p className="moderation-details">{Object.entries(row.details ?? {}).map(([key, value]) => `${key.replace(/_/g, ' ')}: ${String(value ?? '—')}`).join(' · ') || 'No additional details recorded'}</p>
+      <div className="audit-filters" aria-label="Audit feed summary">
+        <span className="moderation-count">Moderation & operations: {operationsCount}</span>
+        <span className="moderation-count">Platform configuration: {configurationCount}</span>
+        <span className="moderation-count">Maximum feed: 2,000 newest records</span>
+      </div>
+      {loading ? <div className="notice">Loading unified audit records…</div> : filtered.length === 0 ? <div className="moderation-empty"><ShieldCheck size={28}/><h2>No audit records found</h2><p>Try changing your filters. The feed includes existing administrator audit events and platform configuration changes.</p></div> : <div className="moderation-list">{filtered.map(row => <article className="moderation-report" key={row.id}>
+        <div className="moderation-report-top"><div><span className="report-status status-reviewing">{row.action.replace(/_/g, ' ')}</span><p className="moderation-date">{new Date(row.created_at).toLocaleString()}</p></div><span className="moderation-id">{row.source === 'platform_configuration' ? 'CONFIG' : 'ADMIN'} · #{row.id.slice(0, 8)}</span></div>
+        <div className="audit-record-grid"><div><small>Administrator</small><strong>{names[row.actor_id ?? ''] || 'Administrator'}</strong><code>{row.actor_id ? \`\${row.actor_id.slice(0, 8)}…\` : 'System / unavailable'}</code></div><div><small>Target</small><strong>{targetLabel(row)}</strong><code>{row.target_id ? \`\${row.target_id.slice(0, 8)}…\` : row.target_type.replace(/_/g, ' ')}</code></div></div>
+        <p className="moderation-details">{Object.entries(row.details ?? {}).map(([key, value]) => \`\${key.replace(/_/g, ' ')}: \${typeof value === 'object' ? JSON.stringify(value) : String(value ?? '—')}\`).join(' · ') || 'No additional details recorded'}</p>
       </article>)}</div>}
     </section>
     {notice && <div className="notice" role="status">{notice}</div>}
-    <p className="moderation-footnote">Audit records are read-only to client accounts. CSV exports include administrator and affected-member identifiers; store exported files securely because they contain moderation history.</p>
+    <p className="moderation-footnote">This feed is read-only and includes the latest 2,000 standard administrator and configuration events. Message-investigation access records remain in the separate master-administrator-only Message Access workspace; this page does not expose conversation content or investigator access history.</p>
   </main></div>;
 }
 
