@@ -49,7 +49,7 @@ export function AdminAuditLogsPage({ HeaderComponent }: AdminPageProps) {
     setLoading(true); setNotice('');
     const { data, error } = await supabase.rpc('admin_unified_audit_log', { p_limit: 2000 });
     if (error) {
-      setNotice(\`Could not load the unified audit feed: \${error.message}. Apply the Stage 69 SQL migration and refresh.\`);
+      setNotice(`Could not load the unified audit feed: ${error.message}. Apply the Stage 69 SQL migration and refresh.`);
       setRows([]);
       setNames({});
       setLoading(false);
@@ -93,7 +93,7 @@ export function AdminAuditLogsPage({ HeaderComponent }: AdminPageProps) {
 
   function exportCsv() {
     const fields = ['created_at', 'source', 'action', 'actor_id', 'actor_name', 'target_type', 'target_id', 'target_name', 'details'];
-    const quote = (value: unknown) => \`"\${String(value ?? '').replace(/"/g, '""')}"\`;
+    const quote = (value: unknown) => `"${String(value ?? '').replace(/"/g, '""')}"`;
     const lines = [
       fields.map(quote).join(','),
       ...filtered.map(row => [
@@ -103,11 +103,11 @@ export function AdminAuditLogsPage({ HeaderComponent }: AdminPageProps) {
         JSON.stringify(row.details ?? {}),
       ].map(quote).join(',')),
     ];
-    const blob = new Blob([lines.join('\\r\\n')], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = \`kithalovers-unified-audit-\${new Date().toISOString().slice(0, 10)}.csv\`;
+    link.download = `kithalovers-unified-audit-${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
     URL.revokeObjectURL(url);
   }
@@ -151,8 +151,8 @@ export function AdminAuditLogsPage({ HeaderComponent }: AdminPageProps) {
       </div>
       {loading ? <div className="notice">Loading unified audit records…</div> : filtered.length === 0 ? <div className="moderation-empty"><ShieldCheck size={28}/><h2>No audit records found</h2><p>Try changing your filters. The feed includes existing administrator audit events and platform configuration changes.</p></div> : <div className="moderation-list">{filtered.map(row => <article className="moderation-report" key={row.id}>
         <div className="moderation-report-top"><div><span className="report-status status-reviewing">{row.action.replace(/_/g, ' ')}</span><p className="moderation-date">{new Date(row.created_at).toLocaleString()}</p></div><span className="moderation-id">{row.source === 'platform_configuration' ? 'CONFIG' : 'ADMIN'} · #{row.id.slice(0, 8)}</span></div>
-        <div className="audit-record-grid"><div><small>Administrator</small><strong>{names[row.actor_id ?? ''] || 'Administrator'}</strong><code>{row.actor_id ? \`\${row.actor_id.slice(0, 8)}…\` : 'System / unavailable'}</code></div><div><small>Target</small><strong>{targetLabel(row)}</strong><code>{row.target_id ? \`\${row.target_id.slice(0, 8)}…\` : row.target_type.replace(/_/g, ' ')}</code></div></div>
-        <p className="moderation-details">{Object.entries(row.details ?? {}).map(([key, value]) => \`\${key.replace(/_/g, ' ')}: \${typeof value === 'object' ? JSON.stringify(value) : String(value ?? '—')}\`).join(' · ') || 'No additional details recorded'}</p>
+        <div className="audit-record-grid"><div><small>Administrator</small><strong>{names[row.actor_id ?? ''] || 'Administrator'}</strong><code>{row.actor_id ? `${row.actor_id.slice(0, 8)}…` : 'System / unavailable'}</code></div><div><small>Target</small><strong>{targetLabel(row)}</strong><code>{row.target_id ? `${row.target_id.slice(0, 8)}…` : row.target_type.replace(/_/g, ' ')}</code></div></div>
+        <p className="moderation-details">{Object.entries(row.details ?? {}).map(([key, value]) => `${key.replace(/_/g, ' ')}: ${typeof value === 'object' ? JSON.stringify(value) : String(value ?? '—')}`).join(' · ') || 'No additional details recorded'}</p>
       </article>)}</div>}
     </section>
     {notice && <div className="notice" role="status">{notice}</div>}
