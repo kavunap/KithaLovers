@@ -46,51 +46,61 @@ $$;
 revoke all on function public.platform_member_access_allowed() from public, anon;
 grant execute on function public.platform_member_access_allowed() to authenticated;
 
--- Discovery: preserve self-profile access; block other-profile discovery when disabled
--- or while maintenance mode is active for non-admin accounts.
-drop policy if exists "Visible profiles are discoverable" on public.profiles;
-create policy "Visible profiles are discoverable"
-on public.profiles for select to authenticated
+-- Restrictive feature gates: PostgreSQL combines permissive policies with OR,
+-- so adding a restrictive policy is necessary to enforce these switches even when
+-- another permissive policy (for example, admin moderation access) also applies.
+-- Existing policies remain untouched and continue enforcing visibility, ownership,
+-- match membership, and block rules.
+
+drop policy if exists "Platform discovery feature gate" on public.profiles;
+create policy "Platform discovery feature gate"
+on public.profiles as restrictive for select to authenticated
 using (
   id = (select auth.uid())
+  or public.platform_is_admin()
   or (
-    is_visible = true
+    public.platform_member_access_allowed()
     and public.platform_feature_enabled('discovery_enabled')
-    and public.platform_member_access_allowed()
-    and not public.is_blocked_between_users(id, (select auth.uid()))
   )
 );
 
--- Messaging: preserve participant scoping and block member reads/sends when messaging
--- is disabled or maintenance mode is active. Message access investigations remain
--- available through the separately audited moderation RPCs.
-drop policy if exists "Unblocked match members read messages" on public.messages;
-create policy "Unblocked match members read messages"
-on public.messages for select to authenticated
+drop policy if exists "Platform messaging read feature gate" on public.messages;
+create policy "Platform messaging read feature gate"
+on public.messages as restrictive for select to authenticated
 using (
-  public.platform_member_access_allowed()
-  and public.platform_feature_enabled('messaging_enabled')
-  and exists (
-    select 1 from public.matches m
-    where m.id = messages.match_id
-      and ((m.user_one = (select auth.uid())) or (m.user_two = (select auth.uid())))
-      and not public.is_blocked_between_users(m.user_one, m.user_two)
+  public.platform_is_admin()
+  or (
+    public.platform_member_access_allowed()
+    and public.platform_feature_enabled('messaging_enabled')
   )
 );
 
-drop policy if exists "Unblocked match members send own messages" on public.messages;
-create policy "Unblocked match members send own messages"
-on public.messages for insert to authenticated
+drop policy if exists "Platform messaging insert feature gate" on public.messages;
+create policy "Platform messaging insert feature gate"
+on public.messages as restrictive for insert to authenticated
 with check (
-  public.platform_member_access_allowed()
-  and public.platform_feature_enabled('messaging_enabled')
-  and sender_id = (select auth.uid())
-  and char_length(trim(body)) between 1 and 4000
-  and exists (
-    select 1 from public.matches m
-    where m.id = messages.match_id
-      and ((m.user_one = (select auth.uid())) or (m.user_two = (select auth.uid())))
-      and not public.is_blocked_between_users(m.user_one, m.user_two)
+  public.platform_is_admin()
+  or (
+    public.platform_member_access_allowed()
+    and public.platform_feature_enabled('messaging_enabled')
+  )
+);
+
+drop policy if exists "Platform messaging update feature gate" on public.messages;
+create policy "Platform messaging update feature gate"
+on public.messages as restrictive for update to authenticated
+using (
+  public.platform_is_admin()
+  or (
+    public.platform_member_access_allowed()
+    and public.platform_feature_enabled('messaging_enabled')
+  )
+)
+with check (
+  public.platform_is_admin()
+  or (
+    public.platform_member_access_allowed()
+    and public.platform_feature_enabled('messaging_enabled')
   )
 );
 
