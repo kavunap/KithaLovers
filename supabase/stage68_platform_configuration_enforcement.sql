@@ -186,6 +186,8 @@ begin
   values (v_user,p_plan_id,p_billing_period,v_price,'RWF','manual',trim(p_transaction_reference),'pending',p_payment_method,nullif(trim(p_payer_phone),''),p_payment_date,p_proof_path,
     jsonb_build_object('review_type','manual','submitted_at',now())) returning id into v_id;
   return v_id;
+exception when unique_violation then
+  raise exception 'This transaction reference has already been submitted.';
 end;
 $function$;
 revoke all on function public.submit_manual_membership_payment(text,text,text,text,text,date,text) from public, anon;
