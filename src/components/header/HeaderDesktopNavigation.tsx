@@ -123,6 +123,7 @@ export default function HeaderDesktopNavigation({
               <Link to="/admin/platform-configuration" onClick={onClose}><SlidersHorizontal size={14}/> Platform configuration</Link>
             </div>
             <div className="stage32-admin-group"><div className="stage32-menu-label"><FileText size={12}/> Governance & security</div>
+              <Link to="/admin/data-management" onClick={onClose}><Database size={14}/> Data management</Link>
               <Link to="/admin/audit-logs" onClick={onClose}><FileText size={14}/> Audit logs</Link>
             </div>
           </div>
