@@ -138,6 +138,7 @@ export function AdminAuditLogsPage({ HeaderComponent }: AdminPageProps) {
           <option value="verification_rejected">Verification rejected</option>
           <option value="platform_incident_created">Incident created</option>
           <option value="platform_incident_updated">Incident updated</option>
+          <option value="report_deleted">Safety report deleted</option>
           <option value="platform_configuration_changed">Platform setting changed</option>
         </select></label>
         <label>From<input type="date" value={fromDate} onChange={e => setFromDate(e.target.value)} /></label>
