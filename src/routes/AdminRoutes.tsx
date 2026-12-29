@@ -15,6 +15,7 @@ import { AdminMemberManagementPage } from '../pages/AdminMemberManagementPage';
 import { AdminMonitoringPage } from '../pages/AdminMonitoringPage';
 import { AdminMessageAccessPage } from '../pages/AdminMessageAccessPage';
 import { AdminPlatformConfigurationPage } from '../pages/AdminPlatformConfigurationPage';
+import { AdminDataManagementPage } from '../pages/AdminDataManagementPage';
 
 function ProtectedAdminModeration() {
   return <AdminModerationPage HeaderComponent={AppHeader} />;
@@ -23,6 +24,7 @@ function ProtectedAdminModeration() {
 /** Administrator-only route definitions, kept separate from member routes. */
 const adminRoutes: RouteObject[] = [
   { path: '/admin/dashboard', element: <AdminDashboardPage HeaderComponent={AppHeader} /> },
+  { path: '/admin/data-management', element: <AdminDataManagementPage HeaderComponent={AppHeader} /> },
   { path: '/admin/reports', element: <AdminReportsPage HeaderComponent={AppHeader} /> },
   { path: '/admin/monitoring', element: <AdminMonitoringPage HeaderComponent={AppHeader} /> },
   { path: '/admin/membership-payments', element: <AdminMembershipPaymentsPage HeaderComponent={AppHeader} /> },
