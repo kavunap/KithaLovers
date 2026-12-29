@@ -25,7 +25,8 @@ export function AdminMonitoringPage({ HeaderComponent }: Props) {
   const [service,setService] = useState<(typeof services)[number]>('application');
   const [severity,setSeverity] = useState<'low'|'medium'|'high'|'critical'>('medium');
   const [description,setDescription] = useState('');
-  const [busyId,setBusyId] = useState<string|null>(null);\n  const [deleteIncidentId,setDeleteIncidentId] = useState<string|null>(null);\n  const [deletionReason,setDeletionReason] = useState('');\n  const [deleting,setDeleting] = useState(false);
+  const [busyId,setBusyId] = useState<string|null>(null);
+  const [deleteIncidentId,setDeleteIncidentId] = useState<string|null>(null);\n  const [deletionReason,setDeletionReason] = useState('');\n  const [deleting,setDeleting] = useState(false);
 
   useEffect(() => {
     let alive = true;
