@@ -3,7 +3,7 @@ import {
   Heart, MessageCircle, BarChart3, ChevronDown, Settings2, LockKeyhole,
   UserRound, Compass, LogOut, Crown, ShieldCheck, Users, ClipboardList,
   Activity, CreditCard, FileText, UserCheck, KeyRound, UserCog, Bell,
-  LifeBuoy, PhoneCall, Eye, Ban, SlidersHorizontal,
+  LifeBuoy, PhoneCall, Eye, Ban, SlidersHorizontal, Database,
 } from 'lucide-react';
 import HeaderAlerts, { type HeaderAlert } from './HeaderAlerts';
 
