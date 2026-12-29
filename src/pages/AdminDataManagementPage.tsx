@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ComponentType } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Archive, ArrowLeft, Database, FileText, LoaderCircle, RefreshCw, ShieldCheck, Trash2, Users, Wallet, MessageCircle, LockKeyhole } from 'lucide-react';
+import { Archive, ArrowLeft, Database, FileText, LoaderCircle, RefreshCw, ShieldCheck, Trash2, Users, Wallet, LockKeyhole } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 type Props = { HeaderComponent: ComponentType };
