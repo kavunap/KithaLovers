@@ -211,3 +211,17 @@
 .s67-config-category{scroll-margin-top:20px}
 .s67-config-card{min-height:218px}
 @media(max-width:700px){.s67-config-notice{top:6px;padding:13px}.s67-config-change-panel{margin-top:14px;padding:15px}.kl-auth-feedback{margin:13px 0;padding:13px}}
+
+
+/* Stage 70 — guarded permanent incident deletion */
+.s65-delete-incident{padding:7px 10px;border:1px solid #efc8ce;border-radius:8px;background:#fff7f7;color:#a83e4b;font-size:10px;font-weight:800;cursor:pointer}
+.s65-delete-incident:hover{background:#ffeded}
+.s65-delete-confirm{display:grid;gap:9px;margin-top:13px;padding:14px;border:1px solid #edcbd0;border-radius:11px;background:#fff8f8}
+.s65-delete-confirm>strong{color:#8d303c;font-size:12px}
+.s65-delete-confirm>p{margin:0;color:#806b70;font-size:10px;line-height:1.6}
+.s65-delete-confirm label{display:grid;gap:6px;color:#57464a;font-size:10px;font-weight:800}
+.s65-delete-confirm textarea{width:100%;padding:10px;border:1px solid #e7cfd2;border-radius:8px;background:#fff;color:#332b40;font:inherit;font-size:11px;resize:vertical}
+.s65-delete-confirm>div{display:flex;flex-wrap:wrap;gap:8px}
+.s65-delete-confirm button{padding:8px 11px;border:1px solid #b94a57;border-radius:8px;background:#a83e4b;color:#fff;font-size:10px;font-weight:800;cursor:pointer}
+.s65-delete-confirm button:disabled{opacity:.5;cursor:not-allowed}
+.s65-delete-confirm button.button-outline{border-color:#e2dce7;background:#fff;color:#655a70}

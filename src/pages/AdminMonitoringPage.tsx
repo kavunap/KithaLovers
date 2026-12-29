@@ -26,6 +26,9 @@ export function AdminMonitoringPage({ HeaderComponent }: Props) {
   const [severity,setSeverity] = useState<'low'|'medium'|'high'|'critical'>('medium');
   const [description,setDescription] = useState('');
   const [busyId,setBusyId] = useState<string|null>(null);
+  const [deleteIncidentId,setDeleteIncidentId] = useState<string|null>(null);
+  const [deletionReason,setDeletionReason] = useState('');
+  const [deleting,setDeleting] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -71,6 +74,23 @@ export function AdminMonitoringPage({ HeaderComponent }: Props) {
     setBusyId(null);
   }
 
+  async function deleteIncident() {
+    if (!supabase || !deleteIncidentId) return;
+    if (deletionReason.trim().length < 10) { setError('Enter a deletion reason of at least 10 characters.'); return; }
+    setDeleting(true); setError(''); setNotice('');
+    const { error: deleteError } = await supabase.rpc('admin_delete_platform_incident', {
+      p_incident_id: deleteIncidentId,
+      p_reason: deletionReason.trim(),
+    });
+    if (deleteError) setError(`Could not delete incident: ${deleteError.message}`);
+    else {
+      setNotice('Incident permanently deleted. The action and reason were preserved in the immutable audit log.');
+      setDeleteIncidentId(null); setDeletionReason('');
+      await load();
+    }
+    setDeleting(false);
+  }
+
   const cards = overview ? [
     { label:'Application errors', value:overview.errors_24h, note:'Captured in the last 24 hours', Icon:AlertCircle, tone:'error' },
     { label:'Warnings', value:overview.warnings_24h, note:'Operational warnings in 24 hours', Icon:AlertTriangle, tone:'warning' },
@@ -95,7 +115,7 @@ export function AdminMonitoringPage({ HeaderComponent }: Props) {
         </section>
         <section className="s65-panel"><header><div><span>INCIDENT RESPONSE</span><h2>Operational incidents</h2><p>Record issues, assign severity and track resolution status.</p></div><button type="button" onClick={()=>setShowForm(v=>!v)}><Plus size={15}/>{showForm?'Close form':'Record incident'}</button></header>
           {showForm&&<form className="s65-incident-form" onSubmit={e=>void createIncident(e)}><label>Incident title<input value={title} onChange={e=>setTitle(e.target.value)} minLength={5} maxLength={140} required placeholder="e.g. Elevated messaging failures"/></label><div className="s65-form-row"><label>Service<select value={service} onChange={e=>setService(e.target.value as typeof service)}>{services.map(s=><option key={s} value={s}>{serviceLabel[s]}</option>)}</select></label><label>Severity<select value={severity} onChange={e=>setSeverity(e.target.value as typeof severity)}><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option></select></label></div><label>Description<textarea value={description} onChange={e=>setDescription(e.target.value)} maxLength={2000} rows={3} placeholder="Describe the operational impact and investigation notes. Do not include private member content."/></label><div className="s65-form-actions"><small>{description.length}/2000 characters</small><button type="submit" disabled={saving||title.trim().length<5}>{saving?'Saving…':'Save incident'}</button></div></form>}
-          {overview.incidents.length===0?<div className="s65-empty"><CheckCircle2 size={25}/><strong>No incidents recorded</strong><span>Use “Record incident” when an operational issue needs tracking.</span></div>:<div className="s65-incident-list">{overview.incidents.map(item=><article key={item.id}><div className="s65-incident-main"><div className="s65-incident-tags"><span className={`s65-severity ${item.severity}`}>{item.severity}</span><span className={`s65-incident-status ${item.status}`}>{item.status}</span><small>{serviceLabel[item.service]||item.service}</small></div><h3>{item.title}</h3>{item.description&&<p>{item.description}</p>}<small><Clock3 size={12}/> Created {dateTime(item.created_at)}{item.resolved_at?` · Resolved ${dateTime(item.resolved_at)}`:''}</small></div><div className="s65-incident-actions">{item.status==='open'&&<button type="button" disabled={busyId===item.id} onClick={()=>void updateIncident(item.id,'investigating')}>Investigating</button>}{item.status!=='resolved'&&<button type="button" className="resolve" disabled={busyId===item.id} onClick={()=>void updateIncident(item.id,'resolved')}>{busyId===item.id?'Saving…':'Resolve'}</button>}{item.status==='resolved'&&<button type="button" disabled={busyId===item.id} onClick={()=>void updateIncident(item.id,'open')}>Reopen</button>}</div></article>)}</div>}
+          {overview.incidents.length===0?<div className="s65-empty"><CheckCircle2 size={25}/><strong>No incidents recorded</strong><span>Use “Record incident” when an operational issue needs tracking.</span></div>:<div className="s65-incident-list">{overview.incidents.map(item=><article key={item.id}><div className="s65-incident-main"><div className="s65-incident-tags"><span className={`s65-severity ${item.severity}`}>{item.severity}</span><span className={`s65-incident-status ${item.status}`}>{item.status}</span><small>{serviceLabel[item.service]||item.service}</small></div><h3>{item.title}</h3>{item.description&&<p>{item.description}</p>}<small><Clock3 size={12}/> Created {dateTime(item.created_at)}{item.resolved_at?` · Resolved ${dateTime(item.resolved_at)}`:''}</small></div><div className="s65-incident-actions">{item.status==='open'&&<button type="button" disabled={busyId===item.id} onClick={()=>void updateIncident(item.id,'investigating')}>Investigating</button>}{item.status!=='resolved'&&<button type="button" className="resolve" disabled={busyId===item.id} onClick={()=>void updateIncident(item.id,'resolved')}>{busyId===item.id?'Saving…':'Resolve'}</button>}{item.status==='resolved'&&<button type="button" disabled={busyId===item.id} onClick={()=>void updateIncident(item.id,'open')}>Reopen</button>}<button type="button" className="s65-delete-incident" onClick={()=>{setDeleteIncidentId(item.id);setDeletionReason('');setError('');}}>Delete</button></div>{deleteIncidentId===item.id&&<div className="s65-delete-confirm"><strong>Permanently delete this incident?</strong><p>This cannot be undone. The administrator, incident reference, timestamp and reason will remain in the audit log.</p><label>Required deletion reason<textarea value={deletionReason} onChange={e=>setDeletionReason(e.target.value)} minLength={10} maxLength={1000} rows={2} placeholder="Explain why this incident record must be deleted."/></label><div><button type="button" disabled={deleting||deletionReason.trim().length<10} onClick={()=>void deleteIncident()}>{deleting?'Deleting…':'Confirm permanent deletion'}</button><button type="button" className="button-outline" disabled={deleting} onClick={()=>setDeleteIncidentId(null)}>Cancel</button></div></div>}</article>)}</div>}
         </section>
         <section className="s65-panel"><header><div><span>APPLICATION HEALTH</span><h2>Recent telemetry events</h2><p>Generic event codes and route paths only; no error messages or stack traces.</p></div><span className="s65-count">{overview.recent_events.length} recent</span></header>
           {overview.recent_events.length===0?<div className="s65-empty"><CheckCircle2 size={25}/><strong>No frontend errors recorded</strong><span>New supported runtime events will appear here when captured.</span></div>:<div className="s65-event-table"><div className="s65-event-head"><span>Severity</span><span>Event</span><span>Route</span><span>Recorded</span></div>{overview.recent_events.map(event=><div className="s65-event-row" key={event.id}><span><i className={`s65-severity-dot ${event.severity}`}/>{event.severity}</span><strong>{event.event_code.replace(/_/g,' ')}</strong><code>{event.route}</code><small>{dateTime(event.created_at)}</small></div>)}</div>}
